@@ -85,6 +85,35 @@ Rules of thumb:
   `cloud`, `architecture`) — add your own key there if you need another icon.
 - Theme keys you omit keep their defaults; an unreadable colour falls back to
   the default palette instead of breaking the build.
+
+### Palette examples
+
+Copy any row into the `theme:` block of `cv.md` (keys you skip keep the
+default). All of them are light, so they work with the shipped `Colors.white`
+cards and buttons.
+
+| Palette | `primary` | `ink` | `muted` | `line` | `background` |
+| --- | --- | --- | --- | --- | --- |
+| **Cobalt** (default) | `#02569B` | `#0F172A` | `#475569` | `#E2E8F0` | `#F8FAFC` |
+| **Graphite & Amber** (warm) | `#B45309` | `#1C1917` | `#57534E` | `#E7E5E4` | `#FAFAF9` |
+| **Emerald** (health) | `#047857` | `#0F172A` | `#475569` | `#DDEAE3` | `#F7FBF8` |
+| **Burgundy** (fintech) | `#9F1239` | `#1F1115` | `#5B5257` | `#EDE2E5` | `#FDF8F8` |
+| **Violet** (product) | `#6D28D9` | `#111827` | `#4B5563` | `#E5E7EB` | `#FAFAFF` |
+| **Cyan** (tech) | `#0891B2` | `#0F172A` | `#475569` | `#E2E8F0` | `#F8FAFC` |
+| **Mono** (print-like) | `#111827` | `#111827` | `#6B7280` | `#E5E7EB` | `#FFFFFF` |
+
+```yaml
+theme:
+  primary: "#B45309"
+  ink: "#1C1917"
+  muted: "#57534E"
+  line: "#E7E5E4"
+  background: "#FAFAF9"
+```
+
+A **dark** palette needs one more role (`surface`) because cards and outlined
+buttons still paint `Colors.white`; without it the text on those surfaces would
+be unreadable.
 - `mailto:` opens the mail client; `https://wa.me/<phone-with-country-code>`
   opens WhatsApp.
 
