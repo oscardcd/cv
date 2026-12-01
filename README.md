@@ -27,5 +27,13 @@ flutter build web --release --base-href /cv/
 
 ## Edit content
 
-All text and links live in `lib/main.dart` as top-level constants
-(`_skills`, `_expertise`, `_projects`) plus the `_Header`/`_About` widgets.
+All text and links live in `assets/data/cv.json` (profile, contacts, skills,
+expertise, projects, footer). The JSON is parsed into entities in
+`lib/models/cv_data.dart` by `lib/data/cv_repository.dart`; no code changes are
+needed to update the CV.
+
+Icons in the JSON are string keys resolved through the `_icons` map in
+`lib/models/cv_data.dart` — add a key there if you need a new icon.
+
+Sections can be reordered by dragging the handle on the right of each header;
+the order is stored in `localStorage` (`cv.sectionOrder`).

@@ -1,0 +1,143 @@
+{
+  "profile": {
+    "name": "Óscar Correa",
+    "title": "Senior Flutter Developer",
+    "photo": "assets/photo.jpg",
+    "summary": "Flutter developer specialized in building scalable, secure and high-performance mobile applications. I combine Clean Architecture with cloud and third-party integrations to take real products from idea to production — currently in the healthcare and fintech space.",
+    "meta": [
+      { "icon": "place", "text": "Medellín, Colombia" },
+      { "icon": "public", "text": "Remote · US & EU overlap" },
+      { "icon": "work", "text": "3+ years in production" }
+    ]
+  },
+  "contacts": [
+    {
+      "label": "Email",
+      "display": "Oscardcd17@gmail.com",
+      "icon": "mail",
+      "url": "mailto:Oscardcd17@gmail.com"
+    },
+    {
+      "label": "LinkedIn",
+      "display": "Óscar Correa",
+      "icon": "link",
+      "url": "https://www.linkedin.com/in/oscardcdavid"
+    },
+    {
+      "label": "WhatsApp",
+      "display": "oscardcdavid",
+      "icon": "whatsapp",
+      "url": "https://wa.me/573207922066"
+    },
+    {
+      "label": "GitHub",
+      "display": "oscardcd",
+      "icon": "code",
+      "url": "https://github.com/oscardcd"
+    }
+  ],
+  "skills": [
+    "Flutter",
+    "Dart",
+    "Kotlin",
+    "Swift",
+    "Clean Architecture",
+    "MVVM",
+    "BLoC",
+    "REST APIs",
+    "Node.js",
+    ".NET",
+    "AWS",
+    "Keycloak",
+    "Stripe",
+    "Twilio",
+    "OpenAI API",
+    "Git",
+    "Scrum / Kanban"
+  ],
+  "expertise": [
+    {
+      "icon": "lock",
+      "title": "Authentication",
+      "description": "Secure login with Keycloak (OAuth2 / OIDC)."
+    },
+    {
+      "icon": "payment",
+      "title": "Payments",
+      "description": "Payment gateway integrations with Stripe."
+    },
+    {
+      "icon": "bolt",
+      "title": "Real-time",
+      "description": "Voice, video and messaging with Twilio."
+    },
+    {
+      "icon": "ai",
+      "title": "AI",
+      "description": "Integrations with the OpenAI API."
+    },
+    {
+      "icon": "cloud",
+      "title": "Infrastructure",
+      "description": "Services deployed on AWS."
+    },
+    {
+      "icon": "architecture",
+      "title": "Architecture",
+      "description": "Clean Architecture, MVVM and BLoC shipping in production apps."
+    }
+  ],
+  "projects": [
+    {
+      "name": "Pagui",
+      "description": "Buy-now-pay-later fintech connecting merchants and customers over WhatsApp. Angular + Next.js BFF, secure HttpOnly sessions and CSRF protection.",
+      "links": [{ "label": "Website", "url": "https://pagui.co/" }]
+    },
+    {
+      "name": "Smarty Kids",
+      "description": "Bilingual learning app for kids. Published on the App Store and Google Play.",
+      "links": [
+        {
+          "label": "App Store",
+          "url": "https://apps.apple.com/us/app/smarty-kids/id6502463192"
+        },
+        {
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.catuny.smarty_kids"
+        }
+      ]
+    },
+    {
+      "name": "Sniffle",
+      "description": "Telemedicine platform for patients and providers. Published on the App Store and Google Play.",
+      "links": []
+    },
+    {
+      "name": "painter",
+      "description": "Flutter widget to draw with your finger.",
+      "links": [{ "label": "GitHub", "url": "https://github.com/oscardcd/painter" }]
+    },
+    {
+      "name": "pokebattle",
+      "description": "Angular app consuming an API with state management.",
+      "links": [{ "label": "GitHub", "url": "https://github.com/oscardcd/pokebattle" }]
+    },
+    {
+      "name": "MyCupBoard",
+      "description": "Flutter practice challenge focused on UI and architecture.",
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/oscardcd/MyCupBoard" }
+      ]
+    },
+    {
+      "name": "catch_all_app",
+      "description": "Flutter app consuming the PokéAPI.",
+      "links": [
+        { "label": "GitHub", "url": "https://github.com/oscardcd/catch_all_app" }
+      ]
+    }
+  ],
+  "contactNote": "Open to remote mobile roles and freelance work. The fastest way to reach me is email.",
+  "quote": "Clean code today, scalable apps tomorrow.",
+  "copyright": "© 2026 Óscar Correa"
+}
