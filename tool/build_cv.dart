@@ -71,6 +71,7 @@ Map<String, dynamic> parseCvMarkdown(String source) {
         )
         .toList(),
     'theme': _theme(meta['theme']),
+    'favicon': _text(meta['favicon']),
     'contactNote': _text(meta['contact_note']),
     'quote': _text(meta['quote']),
     'copyright': _text(meta['copyright']),
