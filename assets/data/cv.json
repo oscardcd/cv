@@ -5,9 +5,18 @@
     "photo": "assets/photo.jpg",
     "summary": "Flutter developer specialized in building scalable, secure and high-performance mobile applications. I combine Clean Architecture with cloud and third-party integrations to take real products from idea to production — currently in the healthcare and fintech space.",
     "meta": [
-      { "icon": "place", "text": "Medellín, Colombia" },
-      { "icon": "public", "text": "Remote · US & EU overlap" },
-      { "icon": "work", "text": "3+ years in production" }
+      {
+        "icon": "place",
+        "text": "Medellín, Colombia"
+      },
+      {
+        "icon": "public",
+        "text": "Remote · US & EU overlap"
+      },
+      {
+        "icon": "work",
+        "text": "3+ years in production"
+      }
     ]
   },
   "contacts": [
@@ -91,7 +100,12 @@
     {
       "name": "Pagui",
       "description": "Buy-now-pay-later fintech connecting merchants and customers over WhatsApp. Angular + Next.js BFF, secure HttpOnly sessions and CSRF protection.",
-      "links": [{ "label": "Website", "url": "https://pagui.co/" }]
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://pagui.co/"
+        }
+      ]
     },
     {
       "name": "Smarty Kids",
@@ -115,28 +129,51 @@
     {
       "name": "painter",
       "description": "Flutter widget to draw with your finger.",
-      "links": [{ "label": "GitHub", "url": "https://github.com/oscardcd/painter" }]
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/oscardcd/painter"
+        }
+      ]
     },
     {
       "name": "pokebattle",
       "description": "Angular app consuming an API with state management.",
-      "links": [{ "label": "GitHub", "url": "https://github.com/oscardcd/pokebattle" }]
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/oscardcd/pokebattle"
+        }
+      ]
     },
     {
       "name": "MyCupBoard",
       "description": "Flutter practice challenge focused on UI and architecture.",
       "links": [
-        { "label": "GitHub", "url": "https://github.com/oscardcd/MyCupBoard" }
+        {
+          "label": "GitHub",
+          "url": "https://github.com/oscardcd/MyCupBoard"
+        }
       ]
     },
     {
       "name": "catch_all_app",
       "description": "Flutter app consuming the PokéAPI.",
       "links": [
-        { "label": "GitHub", "url": "https://github.com/oscardcd/catch_all_app" }
+        {
+          "label": "GitHub",
+          "url": "https://github.com/oscardcd/catch_all_app"
+        }
       ]
     }
   ],
+  "theme": {
+    "primary": "#02569B",
+    "ink": "#0F172A",
+    "muted": "#475569",
+    "line": "#E2E8F0",
+    "background": "#F8FAFC"
+  },
   "contactNote": "Open to remote mobile roles and freelance work. The fastest way to reach me is email.",
   "quote": "Clean code today, scalable apps tomorrow.",
   "copyright": "© 2026 Óscar Correa"
