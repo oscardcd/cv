@@ -20,18 +20,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Pinned on purpose: a floating `stable` breaks the build whenever Flutter
+      # introduces a new deprecation. Bump it deliberately.
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.44.8
           cache: true
 
-      # Best effort: turns Pages on for a brand new repo. The default token may
-      # lack admin rights, so this is allowed to fail; README covers the manual
-      # one-time step (Settings -> Pages -> Source: GitHub Actions).
-      - uses: actions/configure-pages@v5
-        continue-on-error: true
-        with:
-          enablement: true
+      # Pages has to exist once per repository and the workflow token cannot
+      # create it, so fail early with an actionable message instead of a
+      # cryptic 404 from the deploy step.
+      - name: Check GitHub Pages is enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" > /dev/null 2>&1; then
+            exit 0
+          fi
+          echo "::error::GitHub Pages is not enabled for this repository. Open Settings -> Pages -> Source: GitHub Actions and re-run this workflow, or run: gh api -X POST repos/${{ github.repository }}/pages -f build_type=workflow"
+          exit 1
 
       # BASE_HREF: repo variable, set it to "/" when using a custom root domain.
       # CUSTOM_DOMAIN: repo variable, e.g. "cv.example.com" (used for og:url).
