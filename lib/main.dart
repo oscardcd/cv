@@ -151,24 +151,20 @@ class _Header extends StatelessWidget {
         Row(
           children: [
             Container(
-              width: 68,
-              height: 68,
-              alignment: Alignment.center,
+              padding: const EdgeInsets.all(3),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF02569B), Color(0xFF0175C2)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(20),
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(22),
+                border: Border.all(color: _line),
               ),
-              child: const Text(
-                'OC',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.5,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(19),
+                child: Image.asset(
+                  'assets/photo.jpg',
+                  width: 92,
+                  height: 92,
+                  fit: BoxFit.cover,
+                  filterQuality: FilterQuality.high,
                 ),
               ),
             ),
