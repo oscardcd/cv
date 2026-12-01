@@ -50,26 +50,48 @@ const _expertise = <(IconData, String, String)>[
   ),
 ];
 
-const _projects = <(String, String, String)>[
-  (
+const _projects = <_Project>[
+  _Project(
+    'Pagui',
+    'Buy-now-pay-later fintech connecting merchants and customers over WhatsApp. '
+        'Angular + Next.js BFF, secure HttpOnly sessions and CSRF protection.',
+    [('Website', 'https://pagui.co/')],
+  ),
+  _Project(
+    'Smarty Kids',
+    'Bilingual learning app for kids. Published on the App Store and Google Play.',
+    [
+      ('App Store', 'https://apps.apple.com/us/app/smarty-kids/id6502463192'),
+      (
+        'Google Play',
+        'https://play.google.com/store/apps/details?id=com.catuny.smarty_kids',
+      ),
+    ],
+  ),
+  _Project(
+    'Sniffle',
+    'Telemedicine platform for patients and providers. Published on the App Store '
+        'and Google Play.',
+  ),
+  _Project(
     'painter',
     'Flutter widget to draw with your finger.',
-    'https://github.com/oscardcd/painter',
+    [('GitHub', 'https://github.com/oscardcd/painter')],
   ),
-  (
+  _Project(
     'pokebattle',
     'Angular app consuming an API with state management.',
-    'https://github.com/oscardcd/pokebattle',
+    [('GitHub', 'https://github.com/oscardcd/pokebattle')],
   ),
-  (
+  _Project(
     'MyCupBoard',
     'Flutter practice challenge focused on UI and architecture.',
-    'https://github.com/oscardcd/MyCupBoard',
+    [('GitHub', 'https://github.com/oscardcd/MyCupBoard')],
   ),
-  (
+  _Project(
     'catch_all_app',
     'Flutter app consuming the PokéAPI.',
-    'https://github.com/oscardcd/catch_all_app',
+    [('GitHub', 'https://github.com/oscardcd/catch_all_app')],
   ),
 ];
 
@@ -432,6 +454,14 @@ class _ExpertiseCard extends StatelessWidget {
   }
 }
 
+class _Project {
+  const _Project(this.name, this.desc, [this.links = const []]);
+
+  final String name;
+  final String desc;
+  final List<(String, String)> links;
+}
+
 class _Projects extends StatelessWidget {
   const _Projects();
 
@@ -442,44 +472,72 @@ class _Projects extends StatelessWidget {
         for (final project in _projects)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
-            child: Material(
-              color: Colors.white,
-              shape: RoundedRectangleBorder(
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
+              decoration: BoxDecoration(
+                color: Colors.white,
                 borderRadius: BorderRadius.circular(14),
-                side: const BorderSide(color: _line),
+                border: Border.all(color: _line),
               ),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(14),
-                onTap: () => _openTab(project.$3.toJS, '_blank'.toJS),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              project.$1,
-                              style: const TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w600,
-                                color: _ink,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(project.$2, style: const TextStyle(fontSize: 13, color: _muted)),
-                          ],
-                        ),
-                      ),
-                      const Icon(Icons.open_in_new, size: 17, color: _muted),
-                    ],
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    project.name,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: _ink,
+                    ),
                   ),
-                ),
+                  const SizedBox(height: 2),
+                  Text(
+                    project.desc,
+                    style: const TextStyle(fontSize: 13, height: 1.5, color: _muted),
+                  ),
+                  if (project.links.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 10),
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final link in project.links)
+                            _LinkChip(label: link.$1, url: link.$2),
+                        ],
+                      ),
+                    ),
+                ],
               ),
             ),
           ),
       ],
+    );
+  }
+}
+
+class _LinkChip extends StatelessWidget {
+  const _LinkChip({required this.label, required this.url});
+
+  final String label;
+  final String url;
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton.icon(
+      onPressed: () => _openTab(url.toJS, '_blank'.toJS),
+      icon: const Icon(Icons.open_in_new, size: 13),
+      label: Text(label),
+      style: OutlinedButton.styleFrom(
+        foregroundColor: _primary,
+        side: const BorderSide(color: _line),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        minimumSize: const Size(0, 32),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        textStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      ),
     );
   }
 }
