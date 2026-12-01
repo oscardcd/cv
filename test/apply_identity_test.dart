@@ -81,4 +81,34 @@ void main() {
     expect(out['description'], 'Builds things.');
     expect(out['icons'], manifest['icons']);
   });
+
+  test('turns an emoji favicon into an inline SVG', () {
+    final out = rewriteHtml(
+      '<head>\n  <link rel="icon" type="image/png" href="favicon.png">\n</head>',
+      name: 'Ada',
+      title: 'Ada',
+      description: 'Builds things.',
+      favicon: '🚀',
+    );
+
+    expect(out, contains('type="image/svg+xml"'));
+    expect(out, isNot(contains('favicon.png')));
+    final href = out.split('href="')[1].split('"').first;
+    expect(
+      Uri.decodeComponent(href),
+      contains('<text y=".9em" font-size="90">🚀</text>'),
+    );
+  });
+
+  test('accepts an icon file path and inserts the link when missing', () {
+    final out = rewriteHtml(
+      '<head></head>',
+      name: 'Ada',
+      title: 'Ada',
+      description: 'Builds things.',
+      favicon: 'icons/rocket.svg',
+    );
+
+    expect(out, contains('<link rel="icon" href="icons/rocket.svg">'));
+  });
 }

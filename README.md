@@ -37,6 +37,7 @@ from it (`dart run tool/build_cv.dart`) — never edit it by hand.
 name: Your Name
 title: Your Role
 photo: assets/photo.jpg
+favicon: "🚀"          # tab icon: any emoji, or a path/URL to .svg/.png/.ico
 chips:                 # small chips under the name
   - icon: place
     text: City, Country
@@ -114,6 +115,9 @@ theme:
 A **dark** palette needs one more role (`surface`) because cards and outlined
 buttons still paint `Colors.white`; without it the text on those surfaces would
 be unreadable.
+- `favicon` accepts an emoji (inlined as SVG, no binary file needed) or a
+  path/URL to an image; it is applied by `tool/apply_identity.dart`, which CI
+  runs on every deploy.
 - `mailto:` opens the mail client; `https://wa.me/<phone-with-country-code>`
   opens WhatsApp.
 

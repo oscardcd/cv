@@ -17,6 +17,7 @@ void main(List<String> args) {
   final name = (profile['name'] as String? ?? '').trim();
   final role = (profile['title'] as String? ?? '').trim();
   final summary = (profile['summary'] as String? ?? '').trim();
+  final favicon = (data['favicon'] as String? ?? '').trim();
   if (name.isEmpty) {
     stderr.writeln('apply_identity: cv.json has no profile.name.');
     exit(1);
@@ -31,6 +32,7 @@ void main(List<String> args) {
     title: title,
     description: description,
     siteUrl: siteUrl,
+    favicon: favicon.isEmpty ? null : favicon,
   );
   File(indexPath).writeAsStringSync(index);
 
@@ -57,6 +59,7 @@ String rewriteHtml(
   required String title,
   required String description,
   String? siteUrl,
+  String? favicon,
 }) {
   var out = html.replaceFirst(
     RegExp(r'<title>[\s\S]*?</title>'),
@@ -71,7 +74,32 @@ String rewriteHtml(
   if (siteUrl != null && siteUrl.isNotEmpty) {
     out = _setMeta(out, 'og:url', siteUrl);
   }
+  if (favicon != null && favicon.isNotEmpty) {
+    out = _setIcon(out, favicon);
+  }
   return out;
+}
+
+/// `favicon` is either an emoji (turned into an inline SVG) or a file/URL.
+String iconHref(String value) {
+  final path = value.contains('/') || value.contains('.');
+  if (path) return value;
+  final svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
+      '<text y=".9em" font-size="90">${_escape(value)}</text></svg>';
+  return 'data:image/svg+xml,${Uri.encodeComponent(svg)}';
+}
+
+/// Points the tab icon at [value], replacing the existing `<link rel="icon">`.
+String _setIcon(String html, String value) {
+  final href = iconHref(value);
+  final isFile = value.contains('/') || value.contains('.');
+  final tag = isFile
+      ? '<link rel="icon" href="$href">'
+      : '<link rel="icon" type="image/svg+xml" href="$href">';
+  final link = RegExp(r'<link\s+rel="(?:shortcut )?icon"[^>]*>');
+  if (link.hasMatch(html)) return html.replaceFirst(link, tag);
+  return html.replaceFirst('</head>', '  $tag\n</head>');
 }
 
 /// Keeps icons, colours and display mode; only the human-readable bits change.
