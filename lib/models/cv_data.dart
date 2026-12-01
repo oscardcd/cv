@@ -104,9 +104,9 @@ class MetaItem {
   final String text;
 
   factory MetaItem.fromJson(Map<String, dynamic> json) => MetaItem(
-        icon: iconFor(json['icon']),
-        text: json['text'] as String? ?? '',
-      );
+    icon: iconFor(json['icon']),
+    text: json['text'] as String? ?? '',
+  );
 }
 
 class Contact {
@@ -123,11 +123,11 @@ class Contact {
   final String url;
 
   factory Contact.fromJson(Map<String, dynamic> json) => Contact(
-        label: json['label'] as String? ?? '',
-        display: json['display'] as String? ?? '',
-        icon: iconFor(json['icon']),
-        url: json['url'] as String? ?? '',
-      );
+    label: json['label'] as String? ?? '',
+    display: json['display'] as String? ?? '',
+    icon: iconFor(json['icon']),
+    url: json['url'] as String? ?? '',
+  );
 }
 
 class ExpertiseItem {
@@ -142,10 +142,10 @@ class ExpertiseItem {
   final String description;
 
   factory ExpertiseItem.fromJson(Map<String, dynamic> json) => ExpertiseItem(
-        icon: iconFor(json['icon']),
-        title: json['title'] as String? ?? '',
-        description: json['description'] as String? ?? '',
-      );
+    icon: iconFor(json['icon']),
+    title: json['title'] as String? ?? '',
+    description: json['description'] as String? ?? '',
+  );
 }
 
 class Project {
@@ -160,10 +160,10 @@ class Project {
   final List<ProjectLink> links;
 
   factory Project.fromJson(Map<String, dynamic> json) => Project(
-        name: json['name'] as String? ?? '',
-        description: json['description'] as String? ?? '',
-        links: _parseList(json['links'], ProjectLink.fromJson),
-      );
+    name: json['name'] as String? ?? '',
+    description: json['description'] as String? ?? '',
+    links: _parseList(json['links'], ProjectLink.fromJson),
+  );
 }
 
 class ProjectLink {
@@ -173,7 +173,7 @@ class ProjectLink {
   final String url;
 
   factory ProjectLink.fromJson(Map<String, dynamic> json) => ProjectLink(
-        label: json['label'] as String? ?? '',
-        url: json['url'] as String? ?? '',
-      );
+    label: json['label'] as String? ?? '',
+    url: json['url'] as String? ?? '',
+  );
 }

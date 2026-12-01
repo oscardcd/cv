@@ -19,13 +19,44 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: 3.44.8
           cache: true
+
+      # Best effort: turns Pages on for a brand new repo. The default token may
+      # lack admin rights, so this is allowed to fail; README covers the manual
+      # one-time step (Settings -> Pages -> Source: GitHub Actions).
+      - uses: actions/configure-pages@v5
+        continue-on-error: true
+        with:
+          enablement: true
+
+      # BASE_HREF: repo variable, set it to "/" when using a custom root domain.
+      # CUSTOM_DOMAIN: repo variable, e.g. "cv.example.com" (used for og:url).
+      - name: Resolve URLs
+        id: site
+        run: |
+          base_href="${{ vars.BASE_HREF }}"
+          if [ -z "$base_href" ]; then base_href="/${{ github.event.repository.name }}/"; fi
+          site_url="https://${{ github.repository_owner }}.github.io$base_href"
+          if [ -n "${{ vars.CUSTOM_DOMAIN }}" ]; then
+            site_url="https://${{ vars.CUSTOM_DOMAIN }}/"
+          fi
+          echo "base_href=$base_href" >> "$GITHUB_OUTPUT"
+          echo "site_url=$site_url" >> "$GITHUB_OUTPUT"
+
       - run: flutter pub get
-      - run: flutter build web --release --base-href /cv/
+      - run: flutter analyze
+      - run: flutter test
+
+      - name: Sync title, meta tags and manifest with cv.json
+        run: dart run tool/apply_identity.dart --site-url "${{ steps.site.outputs.site_url }}"
+
+      - name: Build web
+        run: flutter build web --release --base-href "${{ steps.site.outputs.base_href }}"
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
