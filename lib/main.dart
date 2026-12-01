@@ -2,6 +2,9 @@ import 'dart:js_interop';
 
 import 'package:flutter/material.dart';
 
+import 'data/cv_repository.dart';
+import 'models/cv_data.dart';
+
 /// Opens a link in a new tab without pulling in a plugin dependency.
 @JS('window.open')
 external void _openTab(JSString url, JSString target);
@@ -12,88 +15,6 @@ const _muted = Color(0xFF475569);
 const _line = Color(0xFFE2E8F0);
 
 const _bodyText = TextStyle(fontSize: 15.5, height: 1.65, color: _muted);
-
-const _skills = <String>[
-  'Flutter',
-  'Dart',
-  'Kotlin',
-  'Swift',
-  'Clean Architecture',
-  'MVVM',
-  'BLoC',
-  'REST APIs',
-  'Node.js',
-  '.NET',
-  'AWS',
-  'Keycloak',
-  'Stripe',
-  'Twilio',
-  'OpenAI API',
-  'Git',
-  'Scrum / Kanban',
-];
-
-const _expertise = <(IconData, String, String)>[
-  (
-    Icons.lock_outline,
-    'Authentication',
-    'Secure login with Keycloak (OAuth2 / OIDC).',
-  ),
-  (Icons.credit_card, 'Payments', 'Payment gateway integrations with Stripe.'),
-  (Icons.bolt_outlined, 'Real-time', 'Voice, video and messaging with Twilio.'),
-  (Icons.auto_awesome_outlined, 'AI', 'Integrations with the OpenAI API.'),
-  (Icons.cloud_outlined, 'Infrastructure', 'Services deployed on AWS.'),
-  (
-    Icons.architecture_outlined,
-    'Architecture',
-    'Clean Architecture, MVVM and BLoC shipping in production apps.',
-  ),
-];
-
-const _projects = <_Project>[
-  _Project(
-    'Pagui',
-    'Buy-now-pay-later fintech connecting merchants and customers over WhatsApp. '
-        'Angular + Next.js BFF, secure HttpOnly sessions and CSRF protection.',
-    [('Website', 'https://pagui.co/')],
-  ),
-  _Project(
-    'Smarty Kids',
-    'Bilingual learning app for kids. Published on the App Store and Google Play.',
-    [
-      ('App Store', 'https://apps.apple.com/us/app/smarty-kids/id6502463192'),
-      (
-        'Google Play',
-        'https://play.google.com/store/apps/details?id=com.catuny.smarty_kids',
-      ),
-    ],
-  ),
-  _Project(
-    'Sniffle',
-    'Telemedicine platform for patients and providers. Published on the App Store '
-        'and Google Play.',
-  ),
-  _Project(
-    'painter',
-    'Flutter widget to draw with your finger.',
-    [('GitHub', 'https://github.com/oscardcd/painter')],
-  ),
-  _Project(
-    'pokebattle',
-    'Angular app consuming an API with state management.',
-    [('GitHub', 'https://github.com/oscardcd/pokebattle')],
-  ),
-  _Project(
-    'MyCupBoard',
-    'Flutter practice challenge focused on UI and architecture.',
-    [('GitHub', 'https://github.com/oscardcd/MyCupBoard')],
-  ),
-  _Project(
-    'catch_all_app',
-    'Flutter app consuming the PokéAPI.',
-    [('GitHub', 'https://github.com/oscardcd/catch_all_app')],
-  ),
-];
 
 void main() => runApp(const CvApp());
 
@@ -112,13 +33,105 @@ class CvApp extends StatelessWidget {
         fontFamily: 'Roboto',
         textSelectionTheme: const TextSelectionThemeData(cursorColor: _primary),
       ),
-      home: const CvPage(),
+      home: const _CvLoader(),
+    );
+  }
+}
+
+/// Loads the CV from `assets/data/cv.json` before rendering the page.
+class _CvLoader extends StatefulWidget {
+  const _CvLoader();
+
+  @override
+  State<_CvLoader> createState() => _CvLoaderState();
+}
+
+class _CvLoaderState extends State<_CvLoader> {
+  final Future<CvData> _future = const CvRepository().load();
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<CvData>(
+      future: _future,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return _ErrorView(message: '${snapshot.error}');
+        }
+        final data = snapshot.data;
+        if (data == null) {
+          return const _LoadingView();
+        }
+        return CvPage(data: data);
+      },
+    );
+  }
+}
+
+class _LoadingView extends StatelessWidget {
+  const _LoadingView();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              width: 22,
+              height: 22,
+              child: CircularProgressIndicator(strokeWidth: 2, color: _primary),
+            ),
+            SizedBox(height: 16),
+            Text(
+              'Loading CV…',
+              style: TextStyle(fontSize: 12, letterSpacing: 1.4, color: _muted),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ErrorView extends StatelessWidget {
+  const _ErrorView({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.error_outline, color: _muted),
+              const SizedBox(height: 12),
+              const Text(
+                'Could not load the CV data.',
+                style: TextStyle(fontSize: 15, color: _ink),
+              ),
+              const SizedBox(height: 6),
+              SelectableText(
+                message,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 12, color: _muted),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
 
 class CvPage extends StatelessWidget {
-  const CvPage({super.key});
+  const CvPage({super.key, required this.data});
+
+  final CvData data;
 
   @override
   Widget build(BuildContext context) {
@@ -134,35 +147,34 @@ class CvPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const _Header(),
-                    const _Section(
+                    _Header(profile: data.profile, contacts: data.contacts),
+                    _Section(
                       title: 'About',
-                      child: Text(
-                        'Flutter developer specialized in building scalable, secure '
-                        'and high-performance mobile applications. I combine Clean '
-                        'Architecture with cloud and third-party integrations to take '
-                        'real products from idea to production — currently in the '
-                        'healthcare and fintech space.',
-                        style: _bodyText,
-                      ),
+                      child: Text(data.profile.summary, style: _bodyText),
                     ),
                     _Section(
                       title: 'Skills',
                       initiallyExpanded: wide,
-                      child: const _Skills(),
+                      child: _Skills(skills: data.skills),
                     ),
                     _Section(
                       title: 'Expertise',
                       initiallyExpanded: wide,
-                      child: const _Expertise(),
+                      child: _Expertise(items: data.expertise),
                     ),
                     _Section(
                       title: 'Selected projects',
                       initiallyExpanded: wide,
-                      child: const _Projects(),
+                      child: _Projects(projects: data.projects),
                     ),
-                    const _Section(title: 'Contact', child: _Contact()),
-                    const _Footer(),
+                    _Section(
+                      title: 'Contact',
+                      child: _Contact(
+                        contacts: data.contacts,
+                        note: data.contactNote,
+                      ),
+                    ),
+                    _Footer(quote: data.quote, copyright: data.copyright),
                   ],
                 ),
               ),
@@ -175,7 +187,10 @@ class CvPage extends StatelessWidget {
 }
 
 class _Header extends StatelessWidget {
-  const _Header();
+  const _Header({required this.profile, required this.contacts});
+
+  final Profile profile;
+  final List<Contact> contacts;
 
   @override
   Widget build(BuildContext context) {
@@ -195,7 +210,7 @@ class _Header extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(19),
                 child: Image.asset(
-                  'assets/photo.jpg',
+                  profile.photo,
                   width: 92,
                   height: 92,
                   fit: BoxFit.cover,
@@ -209,7 +224,7 @@ class _Header extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Óscar Correa',
+                    profile.name,
                     style: TextStyle(
                       fontSize: wide ? 40 : 32,
                       height: 1.1,
@@ -219,9 +234,9 @@ class _Header extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 6),
-                  const Text(
-                    'Senior Flutter Developer',
-                    style: TextStyle(
+                  Text(
+                    profile.title,
+                    style: const TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w600,
                       color: _primary,
@@ -233,35 +248,25 @@ class _Header extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 18),
-        const Wrap(
+        Wrap(
           spacing: 8,
           runSpacing: 8,
           children: [
-            _Meta(icon: Icons.place_outlined, text: 'Medellín, Colombia'),
-            _Meta(icon: Icons.public, text: 'Remote · US & EU overlap'),
-            _Meta(icon: Icons.work_outline, text: '3+ years in production'),
+            for (final meta in profile.meta)
+              _Meta(icon: meta.icon, text: meta.text),
           ],
         ),
         const SizedBox(height: 18),
-        const Wrap(
+        Wrap(
           spacing: 10,
           runSpacing: 10,
           children: [
-            _ContactButton(
-              icon: Icons.mail_outline,
-              label: 'Email',
-              url: 'mailto:Oscardcd17@gmail.com',
-            ),
-            _ContactButton(
-              icon: Icons.link,
-              label: 'LinkedIn',
-              url: 'https://www.linkedin.com/in/oscardcdavid',
-            ),
-            _ContactButton(
-              icon: Icons.code,
-              label: 'GitHub',
-              url: 'https://github.com/oscardcd',
-            ),
+            for (final contact in contacts)
+              _ContactButton(
+                icon: contact.icon,
+                label: contact.label,
+                url: contact.url,
+              ),
           ],
         ),
         const SizedBox(height: 28),
@@ -394,7 +399,9 @@ class _SectionState extends State<_Section> {
 }
 
 class _Skills extends StatelessWidget {
-  const _Skills();
+  const _Skills({required this.skills});
+
+  final List<String> skills;
 
   @override
   Widget build(BuildContext context) {
@@ -402,7 +409,7 @@ class _Skills extends StatelessWidget {
       spacing: 8,
       runSpacing: 8,
       children: [
-        for (final skill in _skills)
+        for (final skill in skills)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
             decoration: BoxDecoration(
@@ -425,7 +432,9 @@ class _Skills extends StatelessWidget {
 }
 
 class _Expertise extends StatelessWidget {
-  const _Expertise();
+  const _Expertise({required this.items});
+
+  final List<ExpertiseItem> items;
 
   @override
   Widget build(BuildContext context) {
@@ -440,13 +449,13 @@ class _Expertise extends StatelessWidget {
           spacing: gap,
           runSpacing: gap,
           children: [
-            for (final item in _expertise)
+            for (final item in items)
               SizedBox(
                 width: width,
                 child: _ExpertiseCard(
-                  icon: item.$1,
-                  title: item.$2,
-                  text: item.$3,
+                  icon: item.icon,
+                  title: item.title,
+                  text: item.description,
                 ),
               ),
           ],
@@ -499,29 +508,26 @@ class _ExpertiseCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          Text(text, style: const TextStyle(fontSize: 13, height: 1.5, color: _muted)),
+          Text(
+            text,
+            style: const TextStyle(fontSize: 13, height: 1.5, color: _muted),
+          ),
         ],
       ),
     );
   }
 }
 
-class _Project {
-  const _Project(this.name, this.desc, [this.links = const []]);
-
-  final String name;
-  final String desc;
-  final List<(String, String)> links;
-}
-
 class _Projects extends StatelessWidget {
-  const _Projects();
+  const _Projects({required this.projects});
+
+  final List<Project> projects;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        for (final project in _projects)
+        for (final project in projects)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: Container(
@@ -545,8 +551,12 @@ class _Projects extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    project.desc,
-                    style: const TextStyle(fontSize: 13, height: 1.5, color: _muted),
+                    project.description,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      height: 1.5,
+                      color: _muted,
+                    ),
                   ),
                   if (project.links.isNotEmpty)
                     Padding(
@@ -556,7 +566,7 @@ class _Projects extends StatelessWidget {
                         runSpacing: 8,
                         children: [
                           for (final link in project.links)
-                            _LinkChip(label: link.$1, url: link.$2),
+                            _LinkChip(label: link.label, url: link.url),
                         ],
                       ),
                     ),
@@ -595,26 +605,81 @@ class _LinkChip extends StatelessWidget {
 }
 
 class _Contact extends StatelessWidget {
-  const _Contact();
+  const _Contact({required this.contacts, required this.note});
+
+  final List<Contact> contacts;
+  final String note;
 
   @override
   Widget build(BuildContext context) {
-    return const Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(
-          child: Text(
-            'Open to remote mobile roles and freelance work. '
-            'The fastest way to reach me is email.',
-            style: _bodyText,
+        Text(note, style: _bodyText),
+        const SizedBox(height: 16),
+        for (final contact in contacts)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: _ContactRow(contact: contact),
           ),
-        ),
       ],
     );
   }
 }
 
+class _ContactRow extends StatelessWidget {
+  const _ContactRow({required this.contact});
+
+  final Contact contact;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: const BorderSide(color: _line),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => _openTab(contact.url.toJS, '_blank'.toJS),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+          child: Row(
+            children: [
+              Icon(contact.icon, size: 17, color: _primary),
+              const SizedBox(width: 12),
+              SizedBox(
+                width: 92,
+                child: Text(
+                  contact.label,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: _ink,
+                  ),
+                ),
+              ),
+              Expanded(
+                child: Text(
+                  contact.display,
+                  style: const TextStyle(fontSize: 13, color: _muted),
+                ),
+              ),
+              const Icon(Icons.open_in_new, size: 15, color: _muted),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _Footer extends StatelessWidget {
-  const _Footer();
+  const _Footer({required this.quote, required this.copyright});
+
+  final String quote;
+  final String copyright;
 
   @override
   Widget build(BuildContext context) {
@@ -624,18 +689,18 @@ class _Footer extends StatelessWidget {
         children: [
           Container(height: 1, color: _line),
           const SizedBox(height: 18),
-          const Text(
-            '"Clean code today, scalable apps tomorrow."',
-            style: TextStyle(
+          Text(
+            '"$quote"',
+            style: const TextStyle(
               fontSize: 13,
               fontStyle: FontStyle.italic,
               color: _muted,
             ),
           ),
           const SizedBox(height: 6),
-          const Text(
-            '© 2026 Óscar Correa',
-            style: TextStyle(fontSize: 12, color: _muted),
+          Text(
+            copyright,
+            style: const TextStyle(fontSize: 12, color: _muted),
           ),
         ],
       ),
