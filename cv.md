@@ -4,7 +4,7 @@
 # The build converts it into assets/data/cv.json (generated — do not edit).
 # ---------------------------------------------------------------------------
 
-name: Óscar Correa
+name: Óscar Dario Correa David
 title: Senior Flutter Developer
 photo: assets/photo.jpg
 
@@ -38,11 +38,11 @@ contacts:
 
 # Palette. Any hex: "#RRGGBB" or "#AARRGGBB". Omit a key to keep the default.
 theme:
-  primary: "#02569B" # accents, links, icons
-  ink: "#0F172A" # headings and body emphasis
-  muted: "#475569" # secondary text
-  line: "#E2E8F0" # borders and dividers
-  background: "#F8FAFC" # page background
+  primary: "#B45309"
+  ink: "#1C1917"
+  muted: "#57534E"
+  line: "#E7E5E4"
+  background: "#FAFAF9"
 
 contact_note: Open to remote mobile roles and freelance work. The fastest way to reach me is email.
 quote: Clean code today, scalable apps tomorrow.
