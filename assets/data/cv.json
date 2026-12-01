@@ -1,6 +1,6 @@
 {
   "profile": {
-    "name": "Óscar Correa",
+    "name": "Óscar Dario Correa David",
     "title": "Senior Flutter Developer",
     "photo": "assets/photo.jpg",
     "summary": "Flutter developer specialized in building scalable, secure and high-performance mobile applications. I combine Clean Architecture with cloud and third-party integrations to take real products from idea to production — currently in the healthcare and fintech space.",
@@ -168,11 +168,11 @@
     }
   ],
   "theme": {
-    "primary": "#02569B",
-    "ink": "#0F172A",
-    "muted": "#475569",
-    "line": "#E2E8F0",
-    "background": "#F8FAFC"
+    "primary": "#B45309",
+    "ink": "#1C1917",
+    "muted": "#57534E",
+    "line": "#E7E5E4",
+    "background": "#FAFAF9"
   },
   "contactNote": "Open to remote mobile roles and freelance work. The fastest way to reach me is email.",
   "quote": "Clean code today, scalable apps tomorrow.",
