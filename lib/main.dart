@@ -413,58 +413,71 @@ class _SectionState extends State<_Section> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Semantics(
-          button: true,
-          expanded: _expanded,
-          label: widget.title,
-          child: InkWell(
-            borderRadius: BorderRadius.circular(8),
-            onTap: () => setState(() => _expanded = !_expanded),
-            child: Padding(
-              padding: const EdgeInsets.only(top: 34, bottom: 14),
-              child: Row(
-                children: [
-                  Text(
-                    widget.title.toUpperCase(),
-                    style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.8,
-                      color: _muted,
+        Padding(
+          padding: const EdgeInsets.only(top: 30, bottom: 12),
+          child: Row(
+            children: [
+              // Tappable area hugs the label so the hit box stays compact.
+              Semantics(
+                button: true,
+                expanded: _expanded,
+                label: widget.title,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(8),
+                  onTap: () => setState(() => _expanded = !_expanded),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 3,
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(child: Container(height: 1, color: _line)),
-                  const SizedBox(width: 8),
-                  AnimatedRotation(
-                    turns: _expanded ? 0 : -0.25,
-                    duration: const Duration(milliseconds: 200),
-                    curve: Curves.easeOut,
-                    child: const Icon(
-                      Icons.expand_more,
-                      size: 20,
-                      color: _muted,
-                    ),
-                  ),
-                  SelectionContainer.disabled(
-                    child: Tooltip(
-                      message: 'Drag to reorder',
-                      child: ReorderableDragStartListener(
-                        index: widget.dragIndex,
-                        child: const Padding(
-                          padding: EdgeInsets.only(left: 10),
-                          child: Icon(
-                            Icons.drag_indicator,
-                            size: 18,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          widget.title.toUpperCase(),
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1.8,
                             color: _muted,
                           ),
                         ),
+                        const SizedBox(width: 4),
+                        AnimatedRotation(
+                          turns: _expanded ? 0 : -0.25,
+                          duration: const Duration(milliseconds: 200),
+                          curve: Curves.easeOut,
+                          child: const Icon(
+                            Icons.expand_more,
+                            size: 20,
+                            color: _muted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(child: Container(height: 1, color: _line)),
+              const SizedBox(width: 8),
+              SelectionContainer.disabled(
+                child: Tooltip(
+                  message: 'Drag to reorder',
+                  child: ReorderableDragStartListener(
+                    index: widget.dragIndex,
+                    child: const Padding(
+                      padding: EdgeInsets.only(left: 6),
+                      child: Icon(
+                        Icons.drag_indicator,
+                        size: 18,
+                        color: _muted,
                       ),
                     ),
                   ),
-                ],
+                ),
               ),
-            ),
+            ],
           ),
         ),
         AnimatedSize(
