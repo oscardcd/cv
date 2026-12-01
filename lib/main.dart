@@ -122,6 +122,7 @@ class CvPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final wide = MediaQuery.sizeOf(context).width >= 700;
     return Scaffold(
       body: SelectionArea(
         child: SingleChildScrollView(
@@ -132,9 +133,9 @@ class CvPage extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(24, 56, 24, 64),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
-                    _Header(),
-                    _Section(
+                  children: [
+                    const _Header(),
+                    const _Section(
                       title: 'About',
                       child: Text(
                         'Flutter developer specialized in building scalable, secure '
@@ -145,11 +146,23 @@ class CvPage extends StatelessWidget {
                         style: _bodyText,
                       ),
                     ),
-                    _Section(title: 'Skills', child: _Skills()),
-                    _Section(title: 'Expertise', child: _Expertise()),
-                    _Section(title: 'Selected projects', child: _Projects()),
-                    _Section(title: 'Contact', child: _Contact()),
-                    _Footer(),
+                    _Section(
+                      title: 'Skills',
+                      initiallyExpanded: wide,
+                      child: const _Skills(),
+                    ),
+                    _Section(
+                      title: 'Expertise',
+                      initiallyExpanded: wide,
+                      child: const _Expertise(),
+                    ),
+                    _Section(
+                      title: 'Selected projects',
+                      initiallyExpanded: wide,
+                      child: const _Projects(),
+                    ),
+                    const _Section(title: 'Contact', child: _Contact()),
+                    const _Footer(),
                   ],
                 ),
               ),
@@ -306,36 +319,75 @@ class _ContactButton extends StatelessWidget {
   }
 }
 
-class _Section extends StatelessWidget {
-  const _Section({required this.title, required this.child});
+class _Section extends StatefulWidget {
+  const _Section({
+    required this.title,
+    required this.child,
+    this.initiallyExpanded = true,
+  });
 
   final String title;
   final Widget child;
+  final bool initiallyExpanded;
+
+  @override
+  State<_Section> createState() => _SectionState();
+}
+
+class _SectionState extends State<_Section> {
+  late bool _expanded = widget.initiallyExpanded;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.only(top: 40, bottom: 18),
-          child: Row(
-            children: [
-              Text(
-                title.toUpperCase(),
-                style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.8,
-                  color: _muted,
-                ),
+        Semantics(
+          button: true,
+          expanded: _expanded,
+          label: widget.title,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(8),
+            onTap: () => setState(() => _expanded = !_expanded),
+            child: Padding(
+              padding: const EdgeInsets.only(top: 34, bottom: 14),
+              child: Row(
+                children: [
+                  Text(
+                    widget.title.toUpperCase(),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1.8,
+                      color: _muted,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(child: Container(height: 1, color: _line)),
+                  const SizedBox(width: 8),
+                  AnimatedRotation(
+                    turns: _expanded ? 0 : -0.25,
+                    duration: const Duration(milliseconds: 200),
+                    curve: Curves.easeOut,
+                    child: const Icon(
+                      Icons.expand_more,
+                      size: 20,
+                      color: _muted,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(width: 12),
-              Expanded(child: Container(height: 1, color: _line)),
-            ],
+            ),
           ),
         ),
-        child,
+        AnimatedSize(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeInOutCubic,
+          alignment: Alignment.topCenter,
+          child: _expanded
+              ? widget.child
+              : const SizedBox(width: double.infinity, height: 0),
+        ),
       ],
     );
   }
