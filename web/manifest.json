@@ -1,11 +1,11 @@
 {
-    "name": "Óscar Correa — CV",
+    "name": "Óscar Correa — Senior Flutter Developer",
     "short_name": "Óscar Correa",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#F8FAFC",
     "theme_color": "#02569B",
-    "description": "Online CV of Óscar Correa — Senior Flutter Developer.",
+    "description": "Flutter developer specialized in building scalable, secure and high-performance mobile applications. I combine Clean Architecture with cloud and third-party in…",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
