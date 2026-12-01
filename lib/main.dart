@@ -3,6 +3,7 @@ import 'dart:js_interop';
 import 'package:flutter/material.dart';
 
 import 'data/cv_repository.dart';
+import 'data/local_storage.dart';
 import 'models/cv_data.dart';
 
 /// Opens a link in a new tab without pulling in a plugin dependency.
@@ -128,56 +129,118 @@ class _ErrorView extends StatelessWidget {
   }
 }
 
-class CvPage extends StatelessWidget {
+class CvPage extends StatefulWidget {
   const CvPage({super.key, required this.data});
 
   final CvData data;
 
   @override
+  State<CvPage> createState() => _CvPageState();
+}
+
+class _CvPageState extends State<CvPage> {
+  /// Default section order; also the whitelist for a stored order.
+  static const _defaultOrder = [
+    'about',
+    'skills',
+    'expertise',
+    'projects',
+    'contact',
+  ];
+  static const _orderKey = 'cv.sectionOrder';
+
+  late final List<String> _order = _loadOrder();
+
+  List<String> _loadOrder() {
+    final stored = readStoredValue(_orderKey)?.split(',') ?? const <String>[];
+    final known = stored.where(_defaultOrder.contains).toList();
+    // Unknown or missing ids fall back to the default order.
+    return [...known, ..._defaultOrder.where((id) => !known.contains(id))];
+  }
+
+  void _reorder(int oldIndex, int newIndex) {
+    setState(() => _order.insert(newIndex, _order.removeAt(oldIndex)));
+    writeStoredValue(_orderKey, _order.join(','));
+  }
+
+  Widget _section(String id, int index, bool wide) {
+    final data = widget.data;
+    return switch (id) {
+      'about' => _Section(
+          key: ValueKey(id),
+          title: 'About',
+          dragIndex: index,
+          child: Text(data.profile.summary, style: _bodyText),
+        ),
+      'skills' => _Section(
+          key: ValueKey(id),
+          title: 'Skills',
+          dragIndex: index,
+          initiallyExpanded: wide,
+          child: _Skills(skills: data.skills),
+        ),
+      'expertise' => _Section(
+          key: ValueKey(id),
+          title: 'Expertise',
+          dragIndex: index,
+          initiallyExpanded: wide,
+          child: _Expertise(items: data.expertise),
+        ),
+      'projects' => _Section(
+          key: ValueKey(id),
+          title: 'Selected projects',
+          dragIndex: index,
+          initiallyExpanded: wide,
+          child: _Projects(projects: data.projects),
+        ),
+      _ => _Section(
+          key: ValueKey(id),
+          title: 'Contact',
+          dragIndex: index,
+          child: _Contact(contacts: data.contacts, note: data.contactNote),
+        ),
+    };
+  }
+
+  @override
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= 700;
+    final data = widget.data;
     return Scaffold(
       body: SelectionArea(
-        child: SingleChildScrollView(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 880),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(24, 56, 24, 64),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _Header(profile: data.profile, contacts: data.contacts),
-                    _Section(
-                      title: 'About',
-                      child: Text(data.profile.summary, style: _bodyText),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 880),
+            child: CustomScrollView(
+              slivers: [
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(24, 56, 24, 0),
+                  sliver: SliverToBoxAdapter(
+                    child: _Header(
+                      profile: data.profile,
+                      contacts: data.contacts,
                     ),
-                    _Section(
-                      title: 'Skills',
-                      initiallyExpanded: wide,
-                      child: _Skills(skills: data.skills),
-                    ),
-                    _Section(
-                      title: 'Expertise',
-                      initiallyExpanded: wide,
-                      child: _Expertise(items: data.expertise),
-                    ),
-                    _Section(
-                      title: 'Selected projects',
-                      initiallyExpanded: wide,
-                      child: _Projects(projects: data.projects),
-                    ),
-                    _Section(
-                      title: 'Contact',
-                      child: _Contact(
-                        contacts: data.contacts,
-                        note: data.contactNote,
-                      ),
-                    ),
-                    _Footer(quote: data.quote, copyright: data.copyright),
-                  ],
+                  ),
                 ),
-              ),
+                SliverPadding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  sliver: SliverReorderableList(
+                    itemCount: _order.length,
+                    onReorderItem: _reorder,
+                    itemBuilder: (context, index) =>
+                        _section(_order[index], index, wide),
+                  ),
+                ),
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 64),
+                  sliver: SliverToBoxAdapter(
+                    child: _Footer(
+                      quote: data.quote,
+                      copyright: data.copyright,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
@@ -326,13 +389,16 @@ class _ContactButton extends StatelessWidget {
 
 class _Section extends StatefulWidget {
   const _Section({
+    super.key,
     required this.title,
     required this.child,
+    required this.dragIndex,
     this.initiallyExpanded = true,
   });
 
   final String title;
   final Widget child;
+  final int dragIndex;
   final bool initiallyExpanded;
 
   @override
@@ -378,6 +444,22 @@ class _SectionState extends State<_Section> {
                       Icons.expand_more,
                       size: 20,
                       color: _muted,
+                    ),
+                  ),
+                  SelectionContainer.disabled(
+                    child: Tooltip(
+                      message: 'Drag to reorder',
+                      child: ReorderableDragStartListener(
+                        index: widget.dragIndex,
+                        child: const Padding(
+                          padding: EdgeInsets.only(left: 10),
+                          child: Icon(
+                            Icons.drag_indicator,
+                            size: 18,
+                            color: _muted,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ],

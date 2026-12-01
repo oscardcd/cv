@@ -34,3 +34,6 @@ needed to update the CV.
 
 Icons in the JSON are string keys resolved through the `_icons` map in
 `lib/models/cv_data.dart` — add a key there if you need a new icon.
+
+Sections can be reordered by dragging the handle on the right of each header;
+the order is stored in `localStorage` (`cv.sectionOrder`).
