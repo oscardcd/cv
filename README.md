@@ -13,8 +13,15 @@ minutes: **edit one JSON file, push to `main`, and the deploy runs itself.**
 3. Replace `assets/photo.jpg` with your photo (square, 512×512 works well).
 4. Push to `main`. The workflow builds the app and publishes it to
    `https://<your-user>.github.io/<your-repo>/`.
-5. First run only: if Pages was not enabled automatically, go to
-   **Settings → Pages → Source: GitHub Actions** and re-run the workflow.
+5. **Once per repo:** enable Pages — **Settings → Pages → Source: GitHub
+   Actions** — or from the CLI:
+
+   ```bash
+   gh api -X POST repos/<your-user>/<your-repo>/pages -f build_type=workflow
+   ```
+
+   GitHub's workflow token cannot do this for you, so the first run fails with
+   an explicit message until it is done. After that, every push deploys.
 
 No code changes are needed anywhere else: the page title, meta/OG tags and
 `manifest.json` are generated from the JSON during the build.
@@ -85,13 +92,15 @@ flutter build web --release --base-href /<your-repo>/
   right; the order is stored per browser in `localStorage`.
 - [`tool/apply_identity.dart`](tool/apply_identity.dart) rewrites `<title>`,
   meta/OG tags and `manifest.json` from the JSON (runs in CI).
-- [`deploy.yml`](.github/workflows/deploy.yml): `flutter analyze` +
-  `flutter test` gate, then build and deploy to Pages on every push to `main`.
-  The `--base-href` follows the repository name, so forks work without edits.
+- [`deploy.yml`](.github/workflows/deploy.yml): checks that Pages is enabled,
+  runs `flutter analyze` + `flutter test` as a gate, then builds and deploys to
+  Pages on every push to `main`. The `--base-href` follows the repository name,
+  so forks work without edits.
 
 ## Requirements
 
-- Flutter 3.x (stable channel).
+- Flutter 3.44.8 (stable) — the workflow pins the version on purpose so a new
+  Flutter deprecation cannot break your deploy; bump it when you want to.
 - Public repository for Pages on the GitHub free plan.
 - No third-party packages: links and storage use `dart:js_interop`.
 
