@@ -1,0 +1,179 @@
+import 'package:flutter/material.dart';
+
+/// Maps the `icon` strings used in `assets/data/cv.json` to Material icons.
+const _icons = <String, IconData>{
+  'place': Icons.place_outlined,
+  'public': Icons.public,
+  'work': Icons.work_outline,
+  'mail': Icons.mail_outline,
+  'link': Icons.link,
+  'code': Icons.code,
+  'whatsapp': Icons.chat_bubble_outline,
+  'lock': Icons.lock_outline,
+  'payment': Icons.credit_card,
+  'bolt': Icons.bolt_outlined,
+  'ai': Icons.auto_awesome_outlined,
+  'cloud': Icons.cloud_outlined,
+  'architecture': Icons.architecture_outlined,
+};
+
+IconData iconFor(Object? name) =>
+    _icons[name is String ? name : ''] ?? Icons.circle_outlined;
+
+List<T> _parseList<T>(
+  Object? value,
+  T Function(Map<String, dynamic>) fromJson,
+) {
+  if (value is! List) return const [];
+  return [
+    for (final item in value)
+      if (item is Map<String, dynamic>) fromJson(item),
+  ];
+}
+
+class CvData {
+  const CvData({
+    required this.profile,
+    required this.contacts,
+    required this.skills,
+    required this.expertise,
+    required this.projects,
+    required this.contactNote,
+    required this.quote,
+    required this.copyright,
+  });
+
+  final Profile profile;
+  final List<Contact> contacts;
+  final List<String> skills;
+  final List<ExpertiseItem> expertise;
+  final List<Project> projects;
+  final String contactNote;
+  final String quote;
+  final String copyright;
+
+  factory CvData.fromJson(Map<String, dynamic> json) {
+    return CvData(
+      profile: Profile.fromJson(
+        json['profile'] as Map<String, dynamic>? ?? const {},
+      ),
+      contacts: _parseList(json['contacts'], Contact.fromJson),
+      skills: [
+        for (final skill in (json['skills'] as List<dynamic>? ?? const []))
+          skill.toString(),
+      ],
+      expertise: _parseList(json['expertise'], ExpertiseItem.fromJson),
+      projects: _parseList(json['projects'], Project.fromJson),
+      contactNote: json['contactNote'] as String? ?? '',
+      quote: json['quote'] as String? ?? '',
+      copyright: json['copyright'] as String? ?? '',
+    );
+  }
+}
+
+class Profile {
+  const Profile({
+    required this.name,
+    required this.title,
+    required this.photo,
+    required this.summary,
+    required this.meta,
+  });
+
+  final String name;
+  final String title;
+  final String photo;
+  final String summary;
+  final List<MetaItem> meta;
+
+  factory Profile.fromJson(Map<String, dynamic> json) {
+    return Profile(
+      name: json['name'] as String? ?? '',
+      title: json['title'] as String? ?? '',
+      photo: json['photo'] as String? ?? '',
+      summary: json['summary'] as String? ?? '',
+      meta: _parseList(json['meta'], MetaItem.fromJson),
+    );
+  }
+}
+
+class MetaItem {
+  const MetaItem({required this.icon, required this.text});
+
+  final IconData icon;
+  final String text;
+
+  factory MetaItem.fromJson(Map<String, dynamic> json) => MetaItem(
+        icon: iconFor(json['icon']),
+        text: json['text'] as String? ?? '',
+      );
+}
+
+class Contact {
+  const Contact({
+    required this.label,
+    required this.display,
+    required this.icon,
+    required this.url,
+  });
+
+  final String label;
+  final String display;
+  final IconData icon;
+  final String url;
+
+  factory Contact.fromJson(Map<String, dynamic> json) => Contact(
+        label: json['label'] as String? ?? '',
+        display: json['display'] as String? ?? '',
+        icon: iconFor(json['icon']),
+        url: json['url'] as String? ?? '',
+      );
+}
+
+class ExpertiseItem {
+  const ExpertiseItem({
+    required this.icon,
+    required this.title,
+    required this.description,
+  });
+
+  final IconData icon;
+  final String title;
+  final String description;
+
+  factory ExpertiseItem.fromJson(Map<String, dynamic> json) => ExpertiseItem(
+        icon: iconFor(json['icon']),
+        title: json['title'] as String? ?? '',
+        description: json['description'] as String? ?? '',
+      );
+}
+
+class Project {
+  const Project({
+    required this.name,
+    required this.description,
+    required this.links,
+  });
+
+  final String name;
+  final String description;
+  final List<ProjectLink> links;
+
+  factory Project.fromJson(Map<String, dynamic> json) => Project(
+        name: json['name'] as String? ?? '',
+        description: json['description'] as String? ?? '',
+        links: _parseList(json['links'], ProjectLink.fromJson),
+      );
+}
+
+class ProjectLink {
+  const ProjectLink({required this.label, required this.url});
+
+  final String label;
+  final String url;
+
+  factory ProjectLink.fromJson(Map<String, dynamic> json) => ProjectLink(
+        label: json['label'] as String? ?? '',
+        url: json['url'] as String? ?? '',
+      );
+}
