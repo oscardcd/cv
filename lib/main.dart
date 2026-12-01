@@ -10,12 +10,19 @@ import 'models/cv_data.dart';
 @JS('window.open')
 external void _openTab(JSString url, JSString target);
 
-const _primary = Color(0xFF02569B);
-const _ink = Color(0xFF0F172A);
-const _muted = Color(0xFF475569);
-const _line = Color(0xFFE2E8F0);
+/// Palette from the `theme` block of cv.md, applied once the JSON is loaded.
+CvTheme _theme = const CvTheme();
 
-const _bodyText = TextStyle(fontSize: 15.5, height: 1.65, color: _muted);
+TextStyle get _bodyText =>
+    TextStyle(fontSize: 15.5, height: 1.65, color: _theme.muted);
+
+ThemeData _themeData(CvTheme theme) => ThemeData(
+  useMaterial3: true,
+  colorScheme: ColorScheme.fromSeed(seedColor: theme.primary),
+  scaffoldBackgroundColor: theme.background,
+  fontFamily: 'Roboto',
+  textSelectionTheme: TextSelectionThemeData(cursorColor: theme.primary),
+);
 
 void main() => runApp(const CvApp());
 
@@ -27,13 +34,7 @@ class CvApp extends StatelessWidget {
     return MaterialApp(
       title: 'Óscar Correa — Senior Flutter Developer',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: _primary),
-        scaffoldBackgroundColor: const Color(0xFFF8FAFC),
-        fontFamily: 'Roboto',
-        textSelectionTheme: const TextSelectionThemeData(cursorColor: _primary),
-      ),
+      theme: _themeData(_theme),
       home: const _CvLoader(),
     );
   }
@@ -62,7 +63,11 @@ class _CvLoaderState extends State<_CvLoader> {
         if (data == null) {
           return const _LoadingView();
         }
-        return CvPage(data: data);
+        _theme = data.theme;
+        return Theme(
+          data: _themeData(_theme),
+          child: CvPage(data: data),
+        );
       },
     );
   }
@@ -73,7 +78,7 @@ class _LoadingView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -81,12 +86,19 @@ class _LoadingView extends StatelessWidget {
             SizedBox(
               width: 22,
               height: 22,
-              child: CircularProgressIndicator(strokeWidth: 2, color: _primary),
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                color: _theme.primary,
+              ),
             ),
             SizedBox(height: 16),
             Text(
               'Loading CV…',
-              style: TextStyle(fontSize: 12, letterSpacing: 1.4, color: _muted),
+              style: TextStyle(
+                fontSize: 12,
+                letterSpacing: 1.4,
+                color: _theme.muted,
+              ),
             ),
           ],
         ),
@@ -109,17 +121,17 @@ class _ErrorView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.error_outline, color: _muted),
+              Icon(Icons.error_outline, color: _theme.muted),
               const SizedBox(height: 12),
-              const Text(
+              Text(
                 'Could not load the CV data.',
-                style: TextStyle(fontSize: 15, color: _ink),
+                style: TextStyle(fontSize: 15, color: _theme.ink),
               ),
               const SizedBox(height: 6),
               SelectableText(
                 message,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 12, color: _muted),
+                style: TextStyle(fontSize: 12, color: _theme.muted),
               ),
             ],
           ),
@@ -268,7 +280,7 @@ class _Header extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(22),
-                border: Border.all(color: _line),
+                border: Border.all(color: _theme.line),
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(19),
@@ -293,16 +305,16 @@ class _Header extends StatelessWidget {
                       height: 1.1,
                       fontWeight: FontWeight.w700,
                       letterSpacing: -1,
-                      color: _ink,
+                      color: _theme.ink,
                     ),
                   ),
                   const SizedBox(height: 6),
                   Text(
                     profile.title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w600,
-                      color: _primary,
+                      color: _theme.primary,
                     ),
                   ),
                 ],
@@ -333,7 +345,7 @@ class _Header extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 28),
-        Container(height: 1, color: _line),
+        Container(height: 1, color: _theme.line),
       ],
     );
   }
@@ -350,9 +362,9 @@ class _Meta extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 15, color: _muted),
+        Icon(icon, size: 15, color: _theme.muted),
         const SizedBox(width: 6),
-        Text(text, style: const TextStyle(fontSize: 13, color: _muted)),
+        Text(text, style: TextStyle(fontSize: 13, color: _theme.muted)),
       ],
     );
   }
@@ -376,9 +388,9 @@ class _ContactButton extends StatelessWidget {
       icon: Icon(icon, size: 17),
       label: Text(label),
       style: OutlinedButton.styleFrom(
-        foregroundColor: _ink,
+        foregroundColor: _theme.ink,
         backgroundColor: Colors.white,
-        side: const BorderSide(color: _line),
+        side: BorderSide(color: _theme.line),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
@@ -435,11 +447,11 @@ class _SectionState extends State<_Section> {
                       children: [
                         Text(
                           widget.title.toUpperCase(),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 1.8,
-                            color: _muted,
+                            color: _theme.muted,
                           ),
                         ),
                         const SizedBox(width: 4),
@@ -447,10 +459,10 @@ class _SectionState extends State<_Section> {
                           turns: _expanded ? 0 : -0.25,
                           duration: const Duration(milliseconds: 200),
                           curve: Curves.easeOut,
-                          child: const Icon(
+                          child: Icon(
                             Icons.expand_more,
                             size: 20,
-                            color: _muted,
+                            color: _theme.muted,
                           ),
                         ),
                       ],
@@ -459,19 +471,19 @@ class _SectionState extends State<_Section> {
                 ),
               ),
               const SizedBox(width: 12),
-              Expanded(child: Container(height: 1, color: _line)),
+              Expanded(child: Container(height: 1, color: _theme.line)),
               const SizedBox(width: 8),
               SelectionContainer.disabled(
                 child: Tooltip(
                   message: 'Drag to reorder',
                   child: ReorderableDragStartListener(
                     index: widget.dragIndex,
-                    child: const Padding(
+                    child: Padding(
                       padding: EdgeInsets.only(left: 6),
                       child: Icon(
                         Icons.drag_indicator,
                         size: 18,
-                        color: _muted,
+                        color: _theme.muted,
                       ),
                     ),
                   ),
@@ -510,14 +522,14 @@ class _Skills extends StatelessWidget {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(999),
-              border: Border.all(color: _line),
+              border: Border.all(color: _theme.line),
             ),
             child: Text(
               skill,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
-                color: _ink,
+                color: _theme.ink,
               ),
             ),
           ),
@@ -578,7 +590,7 @@ class _ExpertiseCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: _line),
+        border: Border.all(color: _theme.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -591,21 +603,21 @@ class _ExpertiseCard extends StatelessWidget {
               color: const Color(0xFFE8F1F8),
               borderRadius: BorderRadius.circular(9),
             ),
-            child: Icon(icon, size: 18, color: _primary),
+            child: Icon(icon, size: 18, color: _theme.primary),
           ),
           const SizedBox(height: 12),
           Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w600,
-              color: _ink,
+              color: _theme.ink,
             ),
           ),
           const SizedBox(height: 4),
           Text(
             text,
-            style: const TextStyle(fontSize: 13, height: 1.5, color: _muted),
+            style: TextStyle(fontSize: 13, height: 1.5, color: _theme.muted),
           ),
         ],
       ),
@@ -631,26 +643,26 @@ class _Projects extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: _line),
+                border: Border.all(color: _theme.line),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     project.name,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
-                      color: _ink,
+                      color: _theme.ink,
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     project.description,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13,
                       height: 1.5,
-                      color: _muted,
+                      color: _theme.muted,
                     ),
                   ),
                   if (project.links.isNotEmpty)
@@ -687,8 +699,8 @@ class _LinkChip extends StatelessWidget {
       icon: const Icon(Icons.open_in_new, size: 13),
       label: Text(label),
       style: OutlinedButton.styleFrom(
-        foregroundColor: _primary,
-        side: const BorderSide(color: _line),
+        foregroundColor: _theme.primary,
+        side: BorderSide(color: _theme.line),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         minimumSize: const Size(0, 32),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -733,7 +745,7 @@ class _ContactRow extends StatelessWidget {
       color: Colors.white,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: _line),
+        side: BorderSide(color: _theme.line),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
@@ -742,26 +754,26 @@ class _ContactRow extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
           child: Row(
             children: [
-              Icon(contact.icon, size: 17, color: _primary),
+              Icon(contact.icon, size: 17, color: _theme.primary),
               const SizedBox(width: 12),
               SizedBox(
                 width: 92,
                 child: Text(
                   contact.label,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: _ink,
+                    color: _theme.ink,
                   ),
                 ),
               ),
               Expanded(
                 child: Text(
                   contact.display,
-                  style: const TextStyle(fontSize: 13, color: _muted),
+                  style: TextStyle(fontSize: 13, color: _theme.muted),
                 ),
               ),
-              const Icon(Icons.open_in_new, size: 15, color: _muted),
+              Icon(Icons.open_in_new, size: 15, color: _theme.muted),
             ],
           ),
         ),
@@ -782,18 +794,18 @@ class _Footer extends StatelessWidget {
       padding: const EdgeInsets.only(top: 48),
       child: Column(
         children: [
-          Container(height: 1, color: _line),
+          Container(height: 1, color: _theme.line),
           const SizedBox(height: 18),
           Text(
             '"$quote"',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
               fontStyle: FontStyle.italic,
-              color: _muted,
+              color: _theme.muted,
             ),
           ),
           const SizedBox(height: 6),
-          Text(copyright, style: const TextStyle(fontSize: 12, color: _muted)),
+          Text(copyright, style: TextStyle(fontSize: 12, color: _theme.muted)),
         ],
       ),
     );

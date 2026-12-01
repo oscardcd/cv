@@ -56,6 +56,17 @@ jobs:
           echo "site_url=$site_url" >> "$GITHUB_OUTPUT"
 
       - run: flutter pub get
+
+      # cv.md is the source of truth; assets/data/cv.json is generated.
+      - name: Build cv.json from cv.md
+        run: dart run tool/build_cv.dart
+      - name: Check cv.json is in sync with cv.md
+        run: |
+          if ! git diff --quiet -- assets/data/cv.json; then
+            echo "::error::assets/data/cv.json is out of date. Run 'dart run tool/build_cv.dart' and commit the result."
+            exit 1
+          fi
+
       - run: flutter analyze
       - run: flutter test
 

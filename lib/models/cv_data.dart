@@ -33,6 +33,7 @@ List<T> _parseList<T>(
 
 class CvData {
   const CvData({
+    required this.theme,
     required this.profile,
     required this.contacts,
     required this.skills,
@@ -43,6 +44,7 @@ class CvData {
     required this.copyright,
   });
 
+  final CvTheme theme;
   final Profile profile;
   final List<Contact> contacts;
   final List<String> skills;
@@ -54,6 +56,9 @@ class CvData {
 
   factory CvData.fromJson(Map<String, dynamic> json) {
     return CvData(
+      theme: CvTheme.fromJson(
+        json['theme'] as Map<String, dynamic>? ?? const {},
+      ),
       profile: Profile.fromJson(
         json['profile'] as Map<String, dynamic>? ?? const {},
       ),
@@ -176,4 +181,39 @@ class ProjectLink {
     label: json['label'] as String? ?? '',
     url: json['url'] as String? ?? '',
   );
+}
+
+/// Palette coming from the `theme` block of `cv.md` (stored in the JSON).
+class CvTheme {
+  const CvTheme({
+    this.primary = const Color(0xFF02569B),
+    this.ink = const Color(0xFF0F172A),
+    this.muted = const Color(0xFF475569),
+    this.line = const Color(0xFFE2E8F0),
+    this.background = const Color(0xFFF8FAFC),
+  });
+
+  final Color primary;
+  final Color ink;
+  final Color muted;
+  final Color line;
+  final Color background;
+
+  /// Accepts `#RRGGBB`, `RRGGBB`, `#AARRGGBB` and `AARRGGBB`; falls back to the
+  /// default palette for anything unreadable.
+  factory CvTheme.fromJson(Map<String, dynamic> json) => CvTheme(
+    primary: _color(json['primary'], const Color(0xFF02569B)),
+    ink: _color(json['ink'], const Color(0xFF0F172A)),
+    muted: _color(json['muted'], const Color(0xFF475569)),
+    line: _color(json['line'], const Color(0xFFE2E8F0)),
+    background: _color(json['background'], const Color(0xFFF8FAFC)),
+  );
+
+  static Color _color(Object? value, Color fallback) {
+    if (value is! String) return fallback;
+    final hex = value.trim().replaceFirst('#', '').toUpperCase();
+    if (hex.length == 6) return Color(int.parse('FF$hex', radix: 16));
+    if (hex.length == 8) return Color(int.parse(hex, radix: 16));
+    return fallback;
+  }
 }
