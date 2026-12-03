@@ -61,6 +61,8 @@ jobs:
       # every run, so editing cv.md in the GitHub UI is enough.
       - name: Build cv.json from cv.md
         run: dart run tool/build_cv.dart
+      - name: Build PDF
+        run: dart run tool/build_pdf.dart
       - run: flutter analyze
       - run: flutter test
 
