@@ -31,6 +31,8 @@ No code changes are needed anywhere else: the page title, meta/OG tags and
 Everything lives in [`cv.md`](cv.md): a front matter block for the structured
 bits and plain markdown for the rest. `assets/data/cv.json` is **generated**
 from it (`dart run tool/build_cv.dart`) — never edit it by hand.
+`web/cv.pdf` is generated too (`dart run tool/build_pdf.dart`) and backs the
+**Download PDF** button in the header.
 
 ```markdown
 ---
@@ -141,6 +143,7 @@ be unreadable.
 ```bash
 flutter pub get
 dart run tool/build_cv.dart              # cv.md -> assets/data/cv.json
+dart run tool/build_pdf.dart             # cv.json -> web/cv.pdf (download button)
 dart run tool/apply_identity.dart        # sync title/meta with cv.json (optional)
 flutter run -d chrome
 ```
@@ -160,6 +163,9 @@ flutter build web --release --base-href /<your-repo>/
   `FutureBuilder` on top of it.
 - Sections collapse on tap and can be reordered by dragging the handle on the
   right; the order is stored per browser in `localStorage`.
+- [`tool/build_pdf.dart`](tool/build_pdf.dart) renders the same JSON into
+  `web/cv.pdf` with the `pdf` package (dev-only), so the header button serves a
+  real file — no runtime dependency and no browser print dialog.
 - [`tool/apply_identity.dart`](tool/apply_identity.dart) rewrites `<title>`,
   meta/OG tags and `manifest.json` from the JSON (runs in CI).
 - [`deploy.yml`](.github/workflows/deploy.yml): rebuilds the JSON from `cv.md`

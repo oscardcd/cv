@@ -10,6 +10,41 @@ import 'models/cv_data.dart';
 @JS('window.open')
 external void _openTab(JSString url, JSString target);
 
+@JS('document')
+external _Document get _document;
+
+@JS('Document')
+extension type _Document._(JSObject _) implements JSObject {
+  external _Anchor createElement(String tag);
+  external _Element get body;
+}
+
+@JS('HTMLAnchorElement')
+extension type _Anchor._(JSObject _) implements JSObject {
+  external set href(String value);
+  external set download(String value);
+  external void click();
+  external void remove();
+}
+
+@JS('HTMLElement')
+extension type _Element._(JSObject _) implements JSObject {
+  external void appendChild(JSObject child);
+}
+
+/// Downloads the PDF that `tool/build_pdf.dart` leaves in `web/cv.pdf`.
+/// A detached `<a download>` click is ignored by some browsers, so it is
+/// attached for the click and removed right after.
+void _downloadPdf(String name) {
+  final slug = name.trim().replaceAll(RegExp(r'\s+'), '-');
+  final anchor = _document.createElement('a')
+    ..href = 'cv.pdf'
+    ..download = '${slug.isEmpty ? 'cv' : slug}-CV.pdf';
+  _document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+}
+
 /// Palette from the `theme` block of cv.md, applied once the JSON is loaded.
 CvTheme _theme = const CvTheme();
 
@@ -342,6 +377,7 @@ class _Header extends StatelessWidget {
                 label: contact.label,
                 url: contact.url,
               ),
+            _DownloadButton(name: profile.name),
           ],
         ),
         const SizedBox(height: 28),
@@ -391,6 +427,28 @@ class _ContactButton extends StatelessWidget {
         foregroundColor: _theme.ink,
         backgroundColor: Colors.white,
         side: BorderSide(color: _theme.line),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+      ),
+    );
+  }
+}
+
+class _DownloadButton extends StatelessWidget {
+  const _DownloadButton({required this.name});
+
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    return FilledButton.icon(
+      onPressed: () => _downloadPdf(name),
+      icon: const Icon(Icons.file_download_outlined, size: 17),
+      label: const Text('Download PDF'),
+      style: FilledButton.styleFrom(
+        backgroundColor: _theme.primary,
+        foregroundColor: Colors.white,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
