@@ -93,19 +93,19 @@ Future<Uint8List> buildCvPdf(
         _header(profile, contacts, palette, photo),
         if (_text(profile['summary']).isNotEmpty)
           _section(
-            'About',
+            'Professional Summary',
             pw.Text(_text(profile['summary']), style: body),
             palette,
           ),
         if (skills.isNotEmpty)
           _section(
-            'Skills',
-            pw.Text(skills.join('  ·  '), style: body),
+            'Technical Skills',
+            pw.Text(skills.join(', '), style: body),
             palette,
           ),
         if (expertise.isNotEmpty)
           _section(
-            'Expertise',
+            'Core Competencies',
             pw.Column(
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
@@ -213,9 +213,8 @@ pw.Widget _header(
       ),
       if (contacts.isNotEmpty) ...[
         pw.SizedBox(height: 10),
-        pw.Wrap(
-          spacing: 14,
-          runSpacing: 4,
+        pw.Column(
+          crossAxisAlignment: pw.CrossAxisAlignment.start,
           children: [
             for (final contact in contacts)
               pw.Row(
@@ -231,7 +230,7 @@ pw.Widget _header(
                   ),
                   _link(
                     _text(contact['url']),
-                    _text(contact['display']),
+                    atsContactText(contact),
                     palette,
                     fontSize: 8.6,
                   ),
@@ -273,7 +272,7 @@ pw.Widget _project(
               for (final link in links)
                 _link(
                   _text(link['url']),
-                  _text(link['label']),
+                  '${_text(link['label'])}: ${_atsUrl(_text(link['url']))}',
                   palette,
                   fontSize: 8.6,
                 ),
@@ -371,6 +370,19 @@ List<String> _strings(Object? value) => [
     for (final item in value)
       if (item != null && item.toString().isNotEmpty) item.toString(),
 ];
+
+/// ATS screeners read the text layer, not the link annotation, so contacts
+/// show the real address instead of a display name.
+String atsContactText(Map<String, dynamic> contact) {
+  final url = _text(contact['url']).trim();
+  if (url.isEmpty) return _text(contact['display']).trim();
+  if (url.startsWith('mailto:')) return url.substring(7);
+  return _atsUrl(url);
+}
+
+String _atsUrl(String url) => url
+    .replaceFirst(RegExp(r'^https?://'), '')
+    .replaceFirst(RegExp(r'/+$'), '');
 
 /// The built-in PDF fonts only cover Latin-1, so typographic characters are
 /// mapped to ASCII and anything else is dropped (a missing glyph would render

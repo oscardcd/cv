@@ -26,4 +26,19 @@ void main() {
 
     expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
   });
+
+  test('contacts expose the real address for ATS parsers', () {
+    expect(
+      atsContactText({
+        'display': 'Oscar Correa',
+        'url': 'https://www.linkedin.com/in/oscardcdavid',
+      }),
+      'www.linkedin.com/in/oscardcdavid',
+    );
+    expect(
+      atsContactText({'display': 'Me', 'url': 'mailto:a@b.co'}),
+      'a@b.co',
+    );
+    expect(atsContactText({'display': 'Only display'}), 'Only display');
+  });
 }
