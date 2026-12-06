@@ -43,6 +43,14 @@ Builds them.
 ### Notes
 Plain blocks work too.
 
+## Experience
+
+### Engineer · Acme
+Jan 2024 — Now · Remote
+
+- Built engines.
+- Wrote docs.
+
 ## Projects
 
 ### Engine

@@ -58,6 +58,7 @@ Map<String, dynamic> parseCvMarkdown(String source) {
           },
         )
         .toList(),
+    'experience': _experience(sections['experience'] ?? ''),
     'projects': _blocks(sections['projects'] ?? '')
         .map(
           (block) => {
@@ -158,6 +159,55 @@ List<_Block> _blocks(String section) {
   }
   flush();
   return blocks;
+}
+
+/// Splits a section into `### Role · Company` blocks.
+///
+/// The first plain line under a heading is `period · location`; lines that
+/// start with `-` are bullets. Kept tolerant: any of the parts may be absent.
+List<Map<String, dynamic>> _experience(String section) {
+  final jobs = <Map<String, dynamic>>[];
+  String? role;
+  var company = '';
+  var period = '';
+  var location = '';
+  final bullets = <String>[];
+
+  void flush() {
+    if (role == null) return;
+    jobs.add({
+      'role': role,
+      'company': company,
+      'period': period,
+      'location': location,
+      'bullets': bullets.toList(),
+    });
+    bullets.clear();
+  }
+
+  for (final line in const LineSplitter().convert(section)) {
+    final heading = RegExp(r'^###\s+(.+)$').firstMatch(line);
+    if (heading != null) {
+      flush();
+      final parts = heading.group(1)!.split('·');
+      role = parts.first.trim();
+      company = parts.length > 1 ? parts[1].trim() : '';
+      period = '';
+      location = '';
+      continue;
+    }
+    final text = line.trim();
+    if (text.isEmpty) continue;
+    if (text.startsWith('-')) {
+      bullets.add(text.replaceFirst(RegExp(r'^-\s*'), '').trim());
+    } else if (period.isEmpty && bullets.isEmpty) {
+      final parts = text.split('·');
+      period = parts.first.trim();
+      location = parts.length > 1 ? parts[1].trim() : '';
+    }
+  }
+  flush();
+  return jobs;
 }
 
 final _link = RegExp(r'\[([^\]]+)\]\(([^)]+)\)');

@@ -42,6 +42,7 @@ Future<Uint8List> buildCvPdf(
   final contacts = _maps(json['contacts']);
   final skills = _strings(json['skills']);
   final expertise = _maps(json['expertise']);
+  final experience = _maps(json['experience']);
   final projects = _maps(json['projects']);
 
   final body = pw.TextStyle(
@@ -101,6 +102,17 @@ Future<Uint8List> buildCvPdf(
           _section(
             'Technical Skills',
             pw.Text(skills.join(', '), style: body),
+            palette,
+          ),
+        if (experience.isNotEmpty)
+          _section(
+            'Experience',
+            pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                for (final job in experience) _job(job, palette, body),
+              ],
+            ),
             palette,
           ),
         if (expertise.isNotEmpty)
@@ -242,6 +254,62 @@ pw.Widget _header(
       pw.SizedBox(height: 12),
       pw.Divider(color: palette.line, thickness: .8, height: 1),
     ],
+  );
+}
+
+pw.Widget _job(
+  Map<String, dynamic> job,
+  _Palette palette,
+  pw.TextStyle body,
+) {
+  final bullets = _strings(job['bullets']);
+  final role = _text(job['role']);
+  final company = _text(job['company']);
+  final period = _text(job['period']);
+  final location = _text(job['location']);
+  // ASCII only: the base-14 Helvetica has no Unicode support, and em dashes
+  // and bullet glyphs would vanish from the text layer ATS parsers read.
+  final title = [role, company].where((part) => part.isNotEmpty).join(' - ');
+
+  return pw.Padding(
+    padding: const pw.EdgeInsets.only(bottom: 9),
+    child: pw.Column(
+      crossAxisAlignment: pw.CrossAxisAlignment.start,
+      children: [
+        pw.Row(
+          crossAxisAlignment: pw.CrossAxisAlignment.start,
+          children: [
+            pw.Expanded(
+              child: pw.Text(
+                title,
+                style: body.copyWith(
+                  fontWeight: pw.FontWeight.bold,
+                  color: palette.ink,
+                ),
+              ),
+            ),
+            if (period.isNotEmpty)
+              pw.Text(
+                period,
+                style: body.copyWith(fontSize: 8.8, color: palette.muted),
+              ),
+          ],
+        ),
+        if (location.isNotEmpty)
+          pw.Text(location, style: body.copyWith(fontSize: 8.8)),
+        for (final bullet in bullets)
+          pw.Padding(
+            padding: const pw.EdgeInsets.only(top: 2),
+            child: pw.Row(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                pw.Text('-  ', style: body),
+                pw.Expanded(child: pw.Text(bullet, style: body)),
+              ],
+            ),
+          ),
+      ],
+    ),
   );
 }
 

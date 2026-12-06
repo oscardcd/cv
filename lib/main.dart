@@ -191,6 +191,7 @@ class _CvPageState extends State<CvPage> {
     'about',
     'skills',
     'expertise',
+    'experience',
     'projects',
     'contact',
   ];
@@ -232,6 +233,13 @@ class _CvPageState extends State<CvPage> {
         dragIndex: index,
         initiallyExpanded: wide,
         child: _Expertise(items: data.expertise),
+      ),
+      'experience' => _Section(
+        key: ValueKey(id),
+        title: 'Experience',
+        dragIndex: index,
+        initiallyExpanded: wide,
+        child: _Experience(items: data.experience),
       ),
       'projects' => _Section(
         key: ValueKey(id),
@@ -679,6 +687,88 @@ class _ExpertiseCard extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _Experience extends StatelessWidget {
+  const _Experience({required this.items});
+
+  final List<Experience> items;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        for (final job in items)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: _theme.line),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    [job.role, job.company]
+                        .where((part) => part.isNotEmpty)
+                        .join(' · '),
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: _theme.ink,
+                    ),
+                  ),
+                  if (job.period.isNotEmpty || job.location.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Text(
+                        [job.period, job.location]
+                            .where((part) => part.isNotEmpty)
+                            .join(' · '),
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          color: _theme.muted.withValues(alpha: .85),
+                        ),
+                      ),
+                    ),
+                  for (final bullet in job.bullets)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '•  ',
+                            style: TextStyle(
+                              fontSize: 13.5,
+                              height: 1.5,
+                              color: _theme.primary,
+                            ),
+                          ),
+                          Expanded(
+                            child: Text(
+                              bullet,
+                              style: TextStyle(
+                                fontSize: 13.5,
+                                height: 1.5,
+                                color: _theme.muted,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

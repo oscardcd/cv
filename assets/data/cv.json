@@ -96,6 +96,28 @@
       "description": "Clean Architecture, MVVM and BLoC shipping in production apps."
     }
   ],
+  "experience": [
+    {
+      "role": "Full Stack Developer (.NET)",
+      "company": "Paguí",
+      "period": "Nov 2024 — May 2025",
+      "location": "Medellín, Colombia",
+      "bullets": [
+        "Built the C#/.NET backend for the banking portal's business logic, with SQL and MongoDB data access and APIs exposed to the frontend.",
+        "Shipped end-to-end features and Keycloak authentication flows with secure login, roles and permissions."
+      ]
+    },
+    {
+      "role": "Full Stack Developer (.NET)",
+      "company": "TechGenies",
+      "period": "Jun 2024 — Dec 2024",
+      "location": "Texas, USA (remote)",
+      "bullets": [
+        "Developed and maintained a healthcare app supporting surgical processes for obesity patients.",
+        "Built C#/.NET services with SQL and MongoDB, and integrated Node.js services running on AWS."
+      ]
+    }
+  ],
   "projects": [
     {
       "name": "Pagui",
