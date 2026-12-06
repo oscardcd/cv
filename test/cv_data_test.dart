@@ -13,6 +13,9 @@ void main() {
     expect(data.profile.meta, isNotEmpty);
     expect(data.skills, isNotEmpty);
     expect(data.expertise.length, greaterThanOrEqualTo(5));
+    expect(data.experience.length, 2);
+    expect(data.experience.first.company, 'Paguí');
+    expect(data.experience.first.bullets, isNotEmpty);
     expect(data.projects.map((p) => p.name), contains('Pagui'));
     expect(data.projects.map((p) => p.name), contains('Smarty Kids'));
 

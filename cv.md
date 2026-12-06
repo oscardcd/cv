@@ -105,6 +105,20 @@ Services deployed on AWS.
 
 Clean Architecture, MVVM and BLoC shipping in production apps.
 
+## Experience
+
+### Full Stack Developer (.NET) · Paguí
+Nov 2024 — May 2025 · Medellín, Colombia
+
+- Built the C#/.NET backend for the banking portal's business logic, with SQL and MongoDB data access and APIs exposed to the frontend.
+- Shipped end-to-end features and Keycloak authentication flows with secure login, roles and permissions.
+
+### Full Stack Developer (.NET) · TechGenies
+Jun 2024 — Dec 2024 · Texas, USA (remote)
+
+- Developed and maintained a healthcare app supporting surgical processes for obesity patients.
+- Built C#/.NET services with SQL and MongoDB, and integrated Node.js services running on AWS.
+
 ## Projects
 
 ### Pagui
@@ -121,31 +135,3 @@ Bilingual learning app for kids. Published on the App Store and Google Play.
 [App Store](https://apps.apple.com/us/app/smarty-kids/id6502463192)
 [Google Play](https://play.google.com/store/apps/details?id=com.catuny.smarty_kids)
 
-### Sniffle
-
-Telemedicine platform for patients and providers. Published on the App Store
-and Google Play.
-
-### painter
-
-Flutter widget to draw with your finger.
-
-[GitHub](https://github.com/oscardcd/painter)
-
-### pokebattle
-
-Angular app consuming an API with state management.
-
-[GitHub](https://github.com/oscardcd/pokebattle)
-
-### MyCupBoard
-
-Flutter practice challenge focused on UI and architecture.
-
-[GitHub](https://github.com/oscardcd/MyCupBoard)
-
-### catch_all_app
-
-Flutter app consuming the PokéAPI.
-
-[GitHub](https://github.com/oscardcd/catch_all_app)

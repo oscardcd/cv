@@ -42,6 +42,7 @@ Future<Uint8List> buildCvPdf(
   final contacts = _maps(json['contacts']);
   final skills = _strings(json['skills']);
   final expertise = _maps(json['expertise']);
+  final experience = _maps(json['experience']);
   final projects = _maps(json['projects']);
 
   final body = pw.TextStyle(
@@ -93,19 +94,30 @@ Future<Uint8List> buildCvPdf(
         _header(profile, contacts, palette, photo),
         if (_text(profile['summary']).isNotEmpty)
           _section(
-            'About',
+            'Professional Summary',
             pw.Text(_text(profile['summary']), style: body),
             palette,
           ),
         if (skills.isNotEmpty)
           _section(
-            'Skills',
-            pw.Text(skills.join('  ·  '), style: body),
+            'Technical Skills',
+            pw.Text(skills.join(', '), style: body),
+            palette,
+          ),
+        if (experience.isNotEmpty)
+          _section(
+            'Experience',
+            pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                for (final job in experience) _job(job, palette, body),
+              ],
+            ),
             palette,
           ),
         if (expertise.isNotEmpty)
           _section(
-            'Expertise',
+            'Core Competencies',
             pw.Column(
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
@@ -213,9 +225,8 @@ pw.Widget _header(
       ),
       if (contacts.isNotEmpty) ...[
         pw.SizedBox(height: 10),
-        pw.Wrap(
-          spacing: 14,
-          runSpacing: 4,
+        pw.Column(
+          crossAxisAlignment: pw.CrossAxisAlignment.start,
           children: [
             for (final contact in contacts)
               pw.Row(
@@ -231,7 +242,7 @@ pw.Widget _header(
                   ),
                   _link(
                     _text(contact['url']),
-                    _text(contact['display']),
+                    atsContactText(contact),
                     palette,
                     fontSize: 8.6,
                   ),
@@ -243,6 +254,62 @@ pw.Widget _header(
       pw.SizedBox(height: 12),
       pw.Divider(color: palette.line, thickness: .8, height: 1),
     ],
+  );
+}
+
+pw.Widget _job(
+  Map<String, dynamic> job,
+  _Palette palette,
+  pw.TextStyle body,
+) {
+  final bullets = _strings(job['bullets']);
+  final role = _text(job['role']);
+  final company = _text(job['company']);
+  final period = _text(job['period']);
+  final location = _text(job['location']);
+  // ASCII only: the base-14 Helvetica has no Unicode support, and em dashes
+  // and bullet glyphs would vanish from the text layer ATS parsers read.
+  final title = [role, company].where((part) => part.isNotEmpty).join(' - ');
+
+  return pw.Padding(
+    padding: const pw.EdgeInsets.only(bottom: 9),
+    child: pw.Column(
+      crossAxisAlignment: pw.CrossAxisAlignment.start,
+      children: [
+        pw.Row(
+          crossAxisAlignment: pw.CrossAxisAlignment.start,
+          children: [
+            pw.Expanded(
+              child: pw.Text(
+                title,
+                style: body.copyWith(
+                  fontWeight: pw.FontWeight.bold,
+                  color: palette.ink,
+                ),
+              ),
+            ),
+            if (period.isNotEmpty)
+              pw.Text(
+                period,
+                style: body.copyWith(fontSize: 8.8, color: palette.muted),
+              ),
+          ],
+        ),
+        if (location.isNotEmpty)
+          pw.Text(location, style: body.copyWith(fontSize: 8.8)),
+        for (final bullet in bullets)
+          pw.Padding(
+            padding: const pw.EdgeInsets.only(top: 2),
+            child: pw.Row(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                pw.Text('-  ', style: body),
+                pw.Expanded(child: pw.Text(bullet, style: body)),
+              ],
+            ),
+          ),
+      ],
+    ),
   );
 }
 
@@ -273,7 +340,7 @@ pw.Widget _project(
               for (final link in links)
                 _link(
                   _text(link['url']),
-                  _text(link['label']),
+                  '${_text(link['label'])}: ${_atsUrl(_text(link['url']))}',
                   palette,
                   fontSize: 8.6,
                 ),
@@ -371,6 +438,19 @@ List<String> _strings(Object? value) => [
     for (final item in value)
       if (item != null && item.toString().isNotEmpty) item.toString(),
 ];
+
+/// ATS screeners read the text layer, not the link annotation, so contacts
+/// show the real address instead of a display name.
+String atsContactText(Map<String, dynamic> contact) {
+  final url = _text(contact['url']).trim();
+  if (url.isEmpty) return _text(contact['display']).trim();
+  if (url.startsWith('mailto:')) return url.substring(7);
+  return _atsUrl(url);
+}
+
+String _atsUrl(String url) => url
+    .replaceFirst(RegExp(r'^https?://'), '')
+    .replaceFirst(RegExp(r'/+$'), '');
 
 /// The built-in PDF fonts only cover Latin-1, so typographic characters are
 /// mapped to ASCII and anything else is dropped (a missing glyph would render

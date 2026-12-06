@@ -96,6 +96,28 @@
       "description": "Clean Architecture, MVVM and BLoC shipping in production apps."
     }
   ],
+  "experience": [
+    {
+      "role": "Full Stack Developer (.NET)",
+      "company": "Paguí",
+      "period": "Nov 2024 — May 2025",
+      "location": "Medellín, Colombia",
+      "bullets": [
+        "Built the C#/.NET backend for the banking portal's business logic, with SQL and MongoDB data access and APIs exposed to the frontend.",
+        "Shipped end-to-end features and Keycloak authentication flows with secure login, roles and permissions."
+      ]
+    },
+    {
+      "role": "Full Stack Developer (.NET)",
+      "company": "TechGenies",
+      "period": "Jun 2024 — Dec 2024",
+      "location": "Texas, USA (remote)",
+      "bullets": [
+        "Developed and maintained a healthcare app supporting surgical processes for obesity patients.",
+        "Built C#/.NET services with SQL and MongoDB, and integrated Node.js services running on AWS."
+      ]
+    }
+  ],
   "projects": [
     {
       "name": "Pagui",
@@ -118,51 +140,6 @@
         {
           "label": "Google Play",
           "url": "https://play.google.com/store/apps/details?id=com.catuny.smarty_kids"
-        }
-      ]
-    },
-    {
-      "name": "Sniffle",
-      "description": "Telemedicine platform for patients and providers. Published on the App Store and Google Play.",
-      "links": []
-    },
-    {
-      "name": "painter",
-      "description": "Flutter widget to draw with your finger.",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/oscardcd/painter"
-        }
-      ]
-    },
-    {
-      "name": "pokebattle",
-      "description": "Angular app consuming an API with state management.",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/oscardcd/pokebattle"
-        }
-      ]
-    },
-    {
-      "name": "MyCupBoard",
-      "description": "Flutter practice challenge focused on UI and architecture.",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/oscardcd/MyCupBoard"
-        }
-      ]
-    },
-    {
-      "name": "catch_all_app",
-      "description": "Flutter app consuming the PokéAPI.",
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/oscardcd/catch_all_app"
         }
       ]
     }
