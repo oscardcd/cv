@@ -121,31 +121,3 @@ Bilingual learning app for kids. Published on the App Store and Google Play.
 [App Store](https://apps.apple.com/us/app/smarty-kids/id6502463192)
 [Google Play](https://play.google.com/store/apps/details?id=com.catuny.smarty_kids)
 
-### Sniffle
-
-Telemedicine platform for patients and providers. Published on the App Store
-and Google Play.
-
-### painter
-
-Flutter widget to draw with your finger.
-
-[GitHub](https://github.com/oscardcd/painter)
-
-### pokebattle
-
-Angular app consuming an API with state management.
-
-[GitHub](https://github.com/oscardcd/pokebattle)
-
-### MyCupBoard
-
-Flutter practice challenge focused on UI and architecture.
-
-[GitHub](https://github.com/oscardcd/MyCupBoard)
-
-### catch_all_app
-
-Flutter app consuming the PokéAPI.
-
-[GitHub](https://github.com/oscardcd/catch_all_app)
