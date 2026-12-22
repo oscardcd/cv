@@ -3,7 +3,7 @@
     "name": "Óscar Dario Correa David",
     "title": "Senior Flutter Developer",
     "photo": "assets/photo.jpg",
-    "summary": "Flutter developer specialized in building scalable, secure and high-performance mobile applications. I combine Clean Architecture with cloud and third-party integrations to take real products from idea to production — currently in the healthcare and fintech space.",
+    "summary": "Senior Flutter developer with 4+ years building production mobile apps for fintech, healthcare and education. I ship secure, scalable products end to end with Clean Architecture, Bloc/MVVM, Keycloak, payments and real-time integrations.",
     "meta": [
       {
         "icon": "place",
@@ -15,7 +15,7 @@
       },
       {
         "icon": "work",
-        "text": "3+ years in production"
+        "text": "4+ years in production"
       }
     ]
   },
@@ -27,16 +27,16 @@
       "url": "mailto:Oscardcd17@gmail.com"
     },
     {
+      "label": "Phone",
+      "display": "+57 320 792 2066",
+      "icon": "phone",
+      "url": "tel:+573207922066"
+    },
+    {
       "label": "LinkedIn",
       "display": "Óscar Correa",
       "icon": "link",
       "url": "https://www.linkedin.com/in/oscardcdavid"
-    },
-    {
-      "label": "WhatsApp",
-      "display": "oscardcdavid",
-      "icon": "whatsapp",
-      "url": "https://wa.me/573207922066"
     },
     {
       "label": "GitHub",
@@ -48,63 +48,38 @@
   "skills": [
     "Flutter",
     "Dart",
-    "Kotlin",
-    "Swift",
-    "Clean Architecture",
+    "BLoC / Cubit",
     "MVVM",
-    "BLoC",
+    "Clean Architecture",
+    "go_router",
+    "freezed",
     "REST APIs",
-    "Node.js",
-    ".NET",
-    "AWS",
-    "Keycloak",
+    "WebSockets",
+    "Keycloak (OAuth2/OIDC)",
     "Stripe",
     "Twilio",
     "OpenAI API",
+    "AWS",
+    "Docker",
+    "Kubernetes",
+    "Node.js",
+    ".NET",
+    "SQL",
+    "MongoDB",
     "Git",
     "Scrum / Kanban"
   ],
-  "expertise": [
-    {
-      "icon": "lock",
-      "title": "Authentication",
-      "description": "Secure login with Keycloak (OAuth2 / OIDC)."
-    },
-    {
-      "icon": "payment",
-      "title": "Payments",
-      "description": "Payment gateway integrations with Stripe."
-    },
-    {
-      "icon": "bolt",
-      "title": "Real-time",
-      "description": "Voice, video and messaging with Twilio."
-    },
-    {
-      "icon": "ai",
-      "title": "AI",
-      "description": "Integrations with the OpenAI API."
-    },
-    {
-      "icon": "cloud",
-      "title": "Infrastructure",
-      "description": "Services deployed on AWS."
-    },
-    {
-      "icon": "architecture",
-      "title": "Architecture",
-      "description": "Clean Architecture, MVVM and BLoC shipping in production apps."
-    }
-  ],
+  "expertise": [],
   "experience": [
     {
-      "role": "Full Stack Developer (.NET)",
+      "role": "Full Stack Developer (Flutter / .NET)",
       "company": "Paguí",
-      "period": "Nov 2024 — May 2025",
+      "period": "Nov 2024 — Present",
       "location": "Medellín, Colombia",
       "bullets": [
-        "Built the C#/.NET backend for the banking portal's business logic, with SQL and MongoDB data access and APIs exposed to the frontend.",
-        "Shipped end-to-end features and Keycloak authentication flows with secure login, roles and permissions."
+        "Build and ship Pagui Business, a Flutter merchant app with 141 releases deployed via Docker and Kubernetes.",
+        "Deliver Keycloak login, roles and permissions plus end-to-end features for the banking portal.",
+        "Develop C#/.NET backend services with SQL and MongoDB for the portal's business logic and APIs."
       ]
     },
     {
@@ -114,14 +89,69 @@
       "location": "Texas, USA (remote)",
       "bullets": [
         "Developed and maintained a healthcare app supporting surgical processes for obesity patients.",
-        "Built C#/.NET services with SQL and MongoDB, and integrated Node.js services running on AWS."
+        "Built C#/.NET services with SQL and MongoDB and integrated Node.js services running on AWS."
+      ]
+    },
+    {
+      "role": "Software Developer",
+      "company": "Catuny SAS",
+      "period": "Dec 2023 — Jun 2024",
+      "location": "Medellín, Colombia",
+      "bullets": [
+        "Built a bilingual education platform with visual and audio content, its business logic and state management.",
+        "Integrated SQLite for offline access and sync between devices and the backend.",
+        "Published Smarty Kids on the App Store and Google Play (2 stores)."
+      ]
+    },
+    {
+      "role": "Full Stack Developer (.NET)",
+      "company": "TechGenies",
+      "period": "Sep 2022 — Nov 2023",
+      "location": "Texas, USA (remote)",
+      "bullets": [
+        "Led development of a healthcare app with real-time medical data integration.",
+        "Integrated Twilio video consultations and Stripe payments, and built the C#/.NET components and SQL queries behind them."
+      ]
+    },
+    {
+      "role": "Software Developer",
+      "company": "Stokkur",
+      "period": "Sep 2022 — Dec 2022",
+      "location": "Reykjavik, Iceland (remote)",
+      "bullets": [
+        "Developed a real-estate rental app with Google Maps geolocation, connected to backend data services."
+      ]
+    },
+    {
+      "role": "Full Stack Developer (.NET)",
+      "company": "Team International",
+      "period": "Jan 2022 — Aug 2022",
+      "location": "Medellín, Colombia",
+      "bullets": [
+        "Developed cross-platform apps and C#/.NET backend services, integrating Stripe, Twilio and the OpenAI API."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "role": "Tecnología en Análisis y Desarrollo de Sistemas de Información",
+      "company": "SENA",
+      "period": "2020 — 2021",
+      "location": "Medellín, Colombia",
+      "bullets": [
+        "Spanish (native) · English (B2)"
       ]
     }
   ],
   "projects": [
     {
       "name": "Pagui",
-      "description": "Buy-now-pay-later fintech connecting merchants and customers over WhatsApp. Angular + Next.js BFF, secure HttpOnly sessions and CSRF protection.",
+      "description": "Buy-now-pay-later fintech connecting merchants and customers over WhatsApp. Flutter apps, Angular portal and a Next.js BFF.",
+      "bullets": [
+        "Shipped 141 releases of Pagui Business (Flutter web + Android) deployed with Docker and Kubernetes.",
+        "Built merchant features across login, collections, transactions and real-time notifications.",
+        "Implemented Keycloak authentication (OAuth2/OIDC) and HttpOnly session cookies with CSRF protection."
+      ],
       "links": [
         {
           "label": "Website",
@@ -131,7 +161,11 @@
     },
     {
       "name": "Smarty Kids",
-      "description": "Bilingual learning app for kids. Published on the App Store and Google Play.",
+      "description": "Bilingual learning app for kids (Spanish/English). Flutter, Clean Architecture and offline-first SQLite sync.",
+      "bullets": [
+        "Built the Flutter app for iOS and Android with offline access and data sync via SQLite.",
+        "Published on the App Store and Google Play (2 stores)."
+      ],
       "links": [
         {
           "label": "App Store",
@@ -152,7 +186,7 @@
     "background": "#FAFAF9"
   },
   "favicon": "🚀",
-  "contactNote": "Open to remote mobile roles and freelance work. The fastest way to reach me is email.",
+  "contactNote": "Based in Medellín, Colombia (GMT-5). The fastest reply is by email.",
   "quote": "Clean code today, scalable apps tomorrow.",
   "copyright": "© 2026 Óscar Correa"
 }

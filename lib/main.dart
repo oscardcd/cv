@@ -190,9 +190,9 @@ class _CvPageState extends State<CvPage> {
   static const _defaultOrder = [
     'about',
     'skills',
-    'expertise',
-    'experience',
     'projects',
+    'experience',
+    'education',
     'contact',
   ];
   static const _orderKey = 'cv.sectionOrder';
@@ -241,9 +241,16 @@ class _CvPageState extends State<CvPage> {
         initiallyExpanded: wide,
         child: _Experience(items: data.experience),
       ),
+      'education' => _Section(
+        key: ValueKey(id),
+        title: 'Education',
+        dragIndex: index,
+        initiallyExpanded: wide,
+        child: _Experience(items: data.education),
+      ),
       'projects' => _Section(
         key: ValueKey(id),
-        title: 'Selected projects',
+        title: 'Projects',
         dragIndex: index,
         initiallyExpanded: wide,
         child: _Projects(projects: data.projects),
@@ -813,6 +820,33 @@ class _Projects extends StatelessWidget {
                       color: _theme.muted,
                     ),
                   ),
+                  for (final bullet in project.bullets)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '•  ',
+                            style: TextStyle(
+                              fontSize: 13,
+                              height: 1.5,
+                              color: _theme.primary,
+                            ),
+                          ),
+                          Expanded(
+                            child: Text(
+                              bullet,
+                              style: TextStyle(
+                                fontSize: 13,
+                                height: 1.5,
+                                color: _theme.muted,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   if (project.links.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.only(top: 10),

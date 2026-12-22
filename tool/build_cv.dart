@@ -59,11 +59,13 @@ Map<String, dynamic> parseCvMarkdown(String source) {
         )
         .toList(),
     'experience': _experience(sections['experience'] ?? ''),
+    'education': _experience(sections['education'] ?? ''),
     'projects': _blocks(sections['projects'] ?? '')
         .map(
           (block) => {
             'name': block.title,
             'description': block.description,
+            'bullets': block.bullets,
             'links': [
               for (final link in block.links)
                 {'label': link.label, 'url': link.url},
@@ -108,6 +110,7 @@ typedef _Block = ({
   String icon,
   String description,
   List<({String label, String url})> links,
+  List<String> bullets,
 });
 
 /// Splits a section into `### Title · icon` blocks.
@@ -121,7 +124,14 @@ List<_Block> _blocks(String section) {
     if (title == null) return;
     final links = <({String label, String url})>[];
     final prose = <String>[];
+    final bullets = <String>[];
     for (final line in lines) {
+      if (line.trimLeft().startsWith('-')) {
+        bullets.add(
+          line.trimLeft().replaceFirst(RegExp(r'^-\s*'), '').trim(),
+        );
+        continue;
+      }
       final matches = _link.allMatches(line).toList();
       if (matches.isEmpty) {
         prose.add(line);
@@ -142,6 +152,7 @@ List<_Block> _blocks(String section) {
       icon: icon,
       description: _prose(prose.join('\n')),
       links: links,
+      bullets: bullets,
     ));
     lines.clear();
   }
