@@ -6,7 +6,6 @@
 
 name: Óscar Dario Correa David
 title: Senior Flutter Developer
-photo: assets/photo.jpg
 
 # Tab icon. Any emoji ("🚀"), or a path/URL to an .svg/.png/.ico file.
 favicon: "🚀"
@@ -18,7 +17,7 @@ chips:
   - icon: public
     text: Remote · US & EU overlap
   - icon: work
-    text: 3+ years in production
+    text: 4+ years in production
 
 # Header buttons + rows in the Contact section.
 contacts:
@@ -26,14 +25,14 @@ contacts:
     icon: mail
     display: Oscardcd17@gmail.com
     url: mailto:Oscardcd17@gmail.com
+  - label: Phone
+    icon: phone
+    display: "+57 320 792 2066"
+    url: tel:+573207922066
   - label: LinkedIn
     icon: link
     display: Óscar Correa
     url: https://www.linkedin.com/in/oscardcdavid
-  - label: WhatsApp
-    icon: whatsapp
-    display: oscardcdavid
-    url: https://wa.me/573207922066
   - label: GitHub
     icon: code
     display: oscardcd
@@ -47,91 +46,103 @@ theme:
   line: "#E7E5E4"
   background: "#FAFAF9"
 
-contact_note: Open to remote mobile roles and freelance work. The fastest way to reach me is email.
+contact_note: Based in Medellín, Colombia (GMT-5). The fastest reply is by email.
 quote: Clean code today, scalable apps tomorrow.
 copyright: © 2026 Óscar Correa
 ---
 
 ## About
 
-Flutter developer specialized in building scalable, secure and high-performance
-mobile applications. I combine Clean Architecture with cloud and third-party
-integrations to take real products from idea to production — currently in the
-healthcare and fintech space.
+Senior Flutter developer with 4+ years building production mobile apps for fintech,
+healthcare and education. I ship secure, scalable products end to end with Clean
+Architecture, Bloc/MVVM, Keycloak, payments and real-time integrations.
 
 ## Skills
 
 - Flutter
 - Dart
-- Kotlin
-- Swift
-- Clean Architecture
+- BLoC / Cubit
 - MVVM
-- BLoC
+- Clean Architecture
+- go_router
+- freezed
 - REST APIs
-- Node.js
-- .NET
-- AWS
-- Keycloak
+- WebSockets
+- Keycloak (OAuth2/OIDC)
 - Stripe
 - Twilio
 - OpenAI API
+- AWS
+- Docker
+- Kubernetes
+- Node.js
+- .NET
+- SQL
+- MongoDB
 - Git
 - Scrum / Kanban
 
-## Expertise
+## Projects
 
-### Authentication · lock
+### Pagui
+Buy-now-pay-later fintech connecting merchants and customers over WhatsApp. Flutter apps, Angular portal and a Next.js BFF.
 
-Secure login with Keycloak (OAuth2 / OIDC).
+- Shipped 141 releases of Pagui Business (Flutter web + Android) deployed with Docker and Kubernetes.
+- Built merchant features across login, collections, transactions and real-time notifications.
+- Implemented Keycloak authentication (OAuth2/OIDC) and HttpOnly session cookies with CSRF protection.
 
-### Payments · payment
+[Website](https://pagui.co/)
 
-Payment gateway integrations with Stripe.
+### Smarty Kids
+Bilingual learning app for kids (Spanish/English). Flutter, Clean Architecture and offline-first SQLite sync.
 
-### Real-time · bolt
+- Built the Flutter app for iOS and Android with offline access and data sync via SQLite.
+- Published on the App Store and Google Play (2 stores).
 
-Voice, video and messaging with Twilio.
-
-### AI · ai
-
-Integrations with the OpenAI API.
-
-### Infrastructure · cloud
-
-Services deployed on AWS.
-
-### Architecture · architecture
-
-Clean Architecture, MVVM and BLoC shipping in production apps.
+[App Store](https://apps.apple.com/us/app/smarty-kids/id6502463192)
+[Google Play](https://play.google.com/store/apps/details?id=com.catuny.smarty_kids)
 
 ## Experience
 
-### Full Stack Developer (.NET) · Paguí
-Nov 2024 — May 2025 · Medellín, Colombia
+### Full Stack Developer (Flutter / .NET) · Paguí
+Nov 2024 — Present · Medellín, Colombia
 
-- Built the C#/.NET backend for the banking portal's business logic, with SQL and MongoDB data access and APIs exposed to the frontend.
-- Shipped end-to-end features and Keycloak authentication flows with secure login, roles and permissions.
+- Build and ship Pagui Business, a Flutter merchant app with 141 releases deployed via Docker and Kubernetes.
+- Deliver Keycloak login, roles and permissions plus end-to-end features for the banking portal.
+- Develop C#/.NET backend services with SQL and MongoDB for the portal's business logic and APIs.
 
 ### Full Stack Developer (.NET) · TechGenies
 Jun 2024 — Dec 2024 · Texas, USA (remote)
 
 - Developed and maintained a healthcare app supporting surgical processes for obesity patients.
-- Built C#/.NET services with SQL and MongoDB, and integrated Node.js services running on AWS.
+- Built C#/.NET services with SQL and MongoDB and integrated Node.js services running on AWS.
 
-## Projects
+### Software Developer · Catuny SAS
+Dec 2023 — Jun 2024 · Medellín, Colombia
 
-### Pagui
+- Built a bilingual education platform with visual and audio content, its business logic and state management.
+- Integrated SQLite for offline access and sync between devices and the backend.
+- Published Smarty Kids on the App Store and Google Play (2 stores).
 
-Buy-now-pay-later fintech connecting merchants and customers over WhatsApp.
-Angular + Next.js BFF, secure HttpOnly sessions and CSRF protection.
+### Full Stack Developer (.NET) · TechGenies
+Sep 2022 — Nov 2023 · Texas, USA (remote)
 
-[Website](https://pagui.co/)
+- Led development of a healthcare app with real-time medical data integration.
+- Integrated Twilio video consultations and Stripe payments, and built the C#/.NET components and SQL queries behind them.
 
-### Smarty Kids
+### Software Developer · Stokkur
+Sep 2022 — Dec 2022 · Reykjavik, Iceland (remote)
 
-Bilingual learning app for kids. Published on the App Store and Google Play.
+- Developed a real-estate rental app with Google Maps geolocation, connected to backend data services.
 
-[App Store](https://apps.apple.com/us/app/smarty-kids/id6502463192)
-[Google Play](https://play.google.com/store/apps/details?id=com.catuny.smarty_kids)
+### Full Stack Developer (.NET) · Team International
+Jan 2022 — Aug 2022 · Medellín, Colombia
 
+- Developed cross-platform apps and C#/.NET backend services, integrating Stripe, Twilio and the OpenAI API.
+
+## Education
+
+### Tecnología en Análisis y Desarrollo de Sistemas de Información · SENA
+2020 — 2021 · Medellín, Colombia
+
+- Spanish (native) · English (B2)

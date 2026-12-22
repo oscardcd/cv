@@ -190,12 +190,12 @@ class _CvPageState extends State<CvPage> {
   static const _defaultOrder = [
     'about',
     'skills',
-    'expertise',
-    'experience',
     'projects',
+    'experience',
+    'education',
     'contact',
   ];
-  static const _orderKey = 'cv.sectionOrder';
+  static const _orderKey = 'cv.sectionOrder.v2';
 
   late final List<String> _order = _loadOrder();
 
@@ -241,9 +241,16 @@ class _CvPageState extends State<CvPage> {
         initiallyExpanded: wide,
         child: _Experience(items: data.experience),
       ),
+      'education' => _Section(
+        key: ValueKey(id),
+        title: 'Education',
+        dragIndex: index,
+        initiallyExpanded: wide,
+        child: _Experience(items: data.education),
+      ),
       'projects' => _Section(
         key: ValueKey(id),
-        title: 'Selected projects',
+        title: 'Projects',
         dragIndex: index,
         initiallyExpanded: wide,
         child: _Projects(projects: data.projects),
@@ -318,25 +325,28 @@ class _Header extends StatelessWidget {
       children: [
         Row(
           children: [
-            Container(
-              padding: const EdgeInsets.all(3),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(22),
-                border: Border.all(color: _theme.line),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(19),
-                child: Image.asset(
-                  profile.photo,
-                  width: 92,
-                  height: 92,
-                  fit: BoxFit.cover,
-                  filterQuality: FilterQuality.high,
+            // No photo: the resume checklist forbids it (template keeps the asset).
+            if (profile.photo.isNotEmpty) ...[
+              Container(
+                padding: const EdgeInsets.all(3),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(color: _theme.line),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(19),
+                  child: Image.asset(
+                    profile.photo,
+                    width: 92,
+                    height: 92,
+                    fit: BoxFit.cover,
+                    filterQuality: FilterQuality.high,
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(width: 20),
+              const SizedBox(width: 20),
+            ],
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -813,6 +823,33 @@ class _Projects extends StatelessWidget {
                       color: _theme.muted,
                     ),
                   ),
+                  for (final bullet in project.bullets)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '•  ',
+                            style: TextStyle(
+                              fontSize: 13,
+                              height: 1.5,
+                              color: _theme.primary,
+                            ),
+                          ),
+                          Expanded(
+                            child: Text(
+                              bullet,
+                              style: TextStyle(
+                                fontSize: 13,
+                                height: 1.5,
+                                color: _theme.muted,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   if (project.links.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.only(top: 10),

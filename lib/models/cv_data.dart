@@ -6,6 +6,7 @@ const _icons = <String, IconData>{
   'public': Icons.public,
   'work': Icons.work_outline,
   'mail': Icons.mail_outline,
+  'phone': Icons.phone_outlined,
   'link': Icons.link,
   'code': Icons.code,
   'whatsapp': Icons.chat_bubble_outline,
@@ -39,6 +40,7 @@ class CvData {
     required this.skills,
     required this.expertise,
     required this.experience,
+    required this.education,
     required this.projects,
     required this.contactNote,
     required this.quote,
@@ -51,6 +53,7 @@ class CvData {
   final List<String> skills;
   final List<ExpertiseItem> expertise;
   final List<Experience> experience;
+  final List<Experience> education;
   final List<Project> projects;
   final String contactNote;
   final String quote;
@@ -71,6 +74,7 @@ class CvData {
       ],
       expertise: _parseList(json['expertise'], ExpertiseItem.fromJson),
       experience: _parseList(json['experience'], Experience.fromJson),
+      education: _parseList(json['education'], Experience.fromJson),
       projects: _parseList(json['projects'], Project.fromJson),
       contactNote: json['contactNote'] as String? ?? '',
       quote: json['quote'] as String? ?? '',
@@ -187,16 +191,22 @@ class Project {
   const Project({
     required this.name,
     required this.description,
+    required this.bullets,
     required this.links,
   });
 
   final String name;
   final String description;
+  final List<String> bullets;
   final List<ProjectLink> links;
 
   factory Project.fromJson(Map<String, dynamic> json) => Project(
     name: json['name'] as String? ?? '',
     description: json['description'] as String? ?? '',
+    bullets: [
+      for (final bullet in (json['bullets'] as List<dynamic>? ?? const []))
+        bullet.toString(),
+    ],
     links: _parseList(json['links'], ProjectLink.fromJson),
   );
 }

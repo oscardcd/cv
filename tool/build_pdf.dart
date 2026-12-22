@@ -19,12 +19,8 @@ Future<void> main() async {
     exit(1);
   }
 
-  final photoPath = _text(_map(json['profile'])['photo']);
-  final photo = File(photoPath).existsSync()
-      ? File(photoPath).readAsBytesSync()
-      : null;
-
-  final bytes = await buildCvPdf(json, photo: photo);
+  // No photo in the PDF: the resume checklist forbids it. The web keeps it.
+  final bytes = await buildCvPdf(json);
   File(outputPath)
     ..createSync(recursive: true)
     ..writeAsBytesSync(bytes);
@@ -43,11 +39,12 @@ Future<Uint8List> buildCvPdf(
   final skills = _strings(json['skills']);
   final expertise = _maps(json['expertise']);
   final experience = _maps(json['experience']);
+  final education = _maps(json['education']);
   final projects = _maps(json['projects']);
 
   final body = pw.TextStyle(
-    fontSize: 9.8,
-    lineSpacing: 3.2,
+    fontSize: 8.9,
+    lineSpacing: 2.1,
     color: palette.muted,
   );
   final small = pw.TextStyle(
@@ -65,7 +62,7 @@ Future<Uint8List> buildCvPdf(
   doc.addPage(
     pw.MultiPage(
       pageFormat: PdfPageFormat.a4,
-      margin: const pw.EdgeInsets.fromLTRB(40, 36, 40, 32),
+      margin: const pw.EdgeInsets.fromLTRB(34, 26, 34, 22),
       footer: (context) => pw.Container(
         margin: const pw.EdgeInsets.only(top: 10),
         padding: const pw.EdgeInsets.only(top: 5),
@@ -104,6 +101,18 @@ Future<Uint8List> buildCvPdf(
             pw.Text(skills.join(', '), style: body),
             palette,
           ),
+        if (projects.isNotEmpty)
+          _section(
+            'Projects',
+            pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                for (final project in projects)
+                  _project(project, palette, body),
+              ],
+            ),
+            palette,
+          ),
         if (experience.isNotEmpty)
           _section(
             'Experience',
@@ -111,6 +120,17 @@ Future<Uint8List> buildCvPdf(
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
                 for (final job in experience) _job(job, palette, body),
+              ],
+            ),
+            palette,
+          ),
+        if (education.isNotEmpty)
+          _section(
+            'Education',
+            pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                for (final item in education) _job(item, palette, body),
               ],
             ),
             palette,
@@ -143,18 +163,6 @@ Future<Uint8List> buildCvPdf(
             ),
             palette,
           ),
-        if (projects.isNotEmpty)
-          _section(
-            'Projects',
-            pw.Column(
-              crossAxisAlignment: pw.CrossAxisAlignment.start,
-              children: [
-                for (final project in projects)
-                  _project(project, palette, body),
-              ],
-            ),
-            palette,
-          ),
       ],
     ),
   );
@@ -169,8 +177,8 @@ pw.Widget _header(
   Uint8List? photo,
 ) {
   final meta = [
-    for (final item in _strings(_maps(profile['meta']).map((m) => m['text'])))
-      item,
+    for (final item in _maps(profile['meta']))
+      if (_text(item['text']).isNotEmpty) _text(item['text']),
   ];
 
   return pw.Column(
@@ -224,7 +232,7 @@ pw.Widget _header(
         ],
       ),
       if (contacts.isNotEmpty) ...[
-        pw.SizedBox(height: 10),
+        pw.SizedBox(height: 8),
         pw.Column(
           crossAxisAlignment: pw.CrossAxisAlignment.start,
           children: [
@@ -272,7 +280,7 @@ pw.Widget _job(
   final title = [role, company].where((part) => part.isNotEmpty).join(' - ');
 
   return pw.Padding(
-    padding: const pw.EdgeInsets.only(bottom: 9),
+    padding: const pw.EdgeInsets.only(bottom: 5),
     child: pw.Column(
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
@@ -320,7 +328,7 @@ pw.Widget _project(
 ) {
   final links = _maps(project['links']);
   return pw.Padding(
-    padding: const pw.EdgeInsets.only(bottom: 8),
+    padding: const pw.EdgeInsets.only(bottom: 5),
     child: pw.Column(
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
@@ -333,6 +341,17 @@ pw.Widget _project(
         ),
         if (_text(project['description']).isNotEmpty)
           pw.Text(_text(project['description']), style: body),
+        for (final bullet in _strings(project['bullets']))
+          pw.Padding(
+            padding: const pw.EdgeInsets.only(top: 2),
+            child: pw.Row(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                pw.Text('-  ', style: body),
+                pw.Expanded(child: pw.Text(bullet, style: body)),
+              ],
+            ),
+          ),
         if (links.isNotEmpty)
           pw.Wrap(
             spacing: 12,
@@ -375,7 +394,7 @@ pw.Widget _section(String title, pw.Widget child, _Palette palette) {
   return pw.Column(
     crossAxisAlignment: pw.CrossAxisAlignment.start,
     children: [
-      pw.SizedBox(height: 14),
+      pw.SizedBox(height: 8),
       pw.Text(
         title.toUpperCase(),
         style: pw.TextStyle(
@@ -445,6 +464,10 @@ String atsContactText(Map<String, dynamic> contact) {
   final url = _text(contact['url']).trim();
   if (url.isEmpty) return _text(contact['display']).trim();
   if (url.startsWith('mailto:')) return url.substring(7);
+  if (url.startsWith('tel:')) {
+    final display = _text(contact['display']).trim();
+    return display.isEmpty ? url.substring(4) : display;
+  }
   return _atsUrl(url);
 }
 

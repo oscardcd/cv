@@ -12,18 +12,19 @@ void main() {
     expect(data.profile.name, isNotEmpty);
     expect(data.profile.meta, isNotEmpty);
     expect(data.skills, isNotEmpty);
-    expect(data.expertise.length, greaterThanOrEqualTo(5));
-    expect(data.experience.length, 2);
+    expect(data.experience.length, 6);
     expect(data.experience.first.company, 'Paguí');
     expect(data.experience.first.bullets, isNotEmpty);
+    expect(data.education.single.company, 'SENA');
     expect(data.projects.map((p) => p.name), contains('Pagui'));
     expect(data.projects.map((p) => p.name), contains('Smarty Kids'));
+    expect(data.projects.first.bullets, isNotEmpty);
 
     final labels = data.contacts.map((c) => c.label);
-    expect(labels, containsAll(['Email', 'LinkedIn', 'WhatsApp']));
+    expect(labels, containsAll(['Email', 'Phone', 'LinkedIn', 'GitHub']));
 
-    final whatsapp = data.contacts.firstWhere((c) => c.label == 'WhatsApp');
-    expect(whatsapp.url, 'https://wa.me/573207922066');
+    final phone = data.contacts.firstWhere((c) => c.label == 'Phone');
+    expect(phone.url, 'tel:+573207922066');
 
     expect(data.quote, isNotEmpty);
     expect(data.copyright, isNotEmpty);
