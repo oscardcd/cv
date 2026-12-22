@@ -195,7 +195,7 @@ class _CvPageState extends State<CvPage> {
     'education',
     'contact',
   ];
-  static const _orderKey = 'cv.sectionOrder';
+  static const _orderKey = 'cv.sectionOrder.v2';
 
   late final List<String> _order = _loadOrder();
 
@@ -325,25 +325,28 @@ class _Header extends StatelessWidget {
       children: [
         Row(
           children: [
-            Container(
-              padding: const EdgeInsets.all(3),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(22),
-                border: Border.all(color: _theme.line),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(19),
-                child: Image.asset(
-                  profile.photo,
-                  width: 92,
-                  height: 92,
-                  fit: BoxFit.cover,
-                  filterQuality: FilterQuality.high,
+            // No photo: the resume checklist forbids it (template keeps the asset).
+            if (profile.photo.isNotEmpty) ...[
+              Container(
+                padding: const EdgeInsets.all(3),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(color: _theme.line),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(19),
+                  child: Image.asset(
+                    profile.photo,
+                    width: 92,
+                    height: 92,
+                    fit: BoxFit.cover,
+                    filterQuality: FilterQuality.high,
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(width: 20),
+              const SizedBox(width: 20),
+            ],
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

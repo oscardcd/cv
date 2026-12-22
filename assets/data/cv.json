@@ -2,7 +2,7 @@
   "profile": {
     "name": "Óscar Dario Correa David",
     "title": "Senior Flutter Developer",
-    "photo": "assets/photo.jpg",
+    "photo": "",
     "summary": "Senior Flutter developer with 4+ years building production mobile apps for fintech, healthcare and education. I ship secure, scalable products end to end with Clean Architecture, Bloc/MVVM, Keycloak, payments and real-time integrations.",
     "meta": [
       {

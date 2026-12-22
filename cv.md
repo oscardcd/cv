@@ -6,7 +6,6 @@
 
 name: Óscar Dario Correa David
 title: Senior Flutter Developer
-photo: assets/photo.jpg
 
 # Tab icon. Any emoji ("🚀"), or a path/URL to an .svg/.png/.ico file.
 favicon: "🚀"
